@@ -12,9 +12,11 @@
 
 #include "push_swap.h"
 
+
+/*
 int	algo_handler(int chosen_algo, t_list *result)
 {
-	/*
+	
 	if (chosen_algo == 1)
 	return (simple_algo(&result));
 	if (chosen_algo == 2)
@@ -24,8 +26,8 @@ int	algo_handler(int chosen_algo, t_list *result)
 	if (chosen_algo == 4 || chosen_algo == 0)
 	return (adaptive_algo(&result));
 	return (0);
-	*/
-}
+
+}*/
 
 int	main(int argc, char **argv)
 {
@@ -35,8 +37,8 @@ int	main(int argc, char **argv)
 
 	result = NULL;
 	chosen_algo = validate_input(argc, argv, &result);
-	if (chosen_algo != -1)
-		algo_handler(chosen_algo, result);
+	//if (chosen_algo != -1)
+		//algo_handler(chosen_algo, result);
 	dumb = result;
 	while (dumb)
 	{

@@ -7,9 +7,9 @@ CFLAGS = -Wall -Wextra -Werror
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
-SRCS = validation.c 
-	validation2.c 
-	push_swap_util.c
+SRCS = validation.c \
+       validation2.c \
+       push_swap_util.c
 
 OBJS = $(SRCS:.c=.o)
 

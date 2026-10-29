@@ -19,7 +19,7 @@ static int	validate_input_fail(void)
 	return (-1);
 }
 
-static int	*is_valid_fail(t_list **result)
+static t_list	*is_valid_fail(t_list **result)
 {
 	ft_lstclear(result, del);
 	return (NULL);
@@ -39,17 +39,17 @@ t_list	*is_valid(int argc, char **argv)
 	{
 		temp = ft_split(argv[arg_counter], ' ');
 		if (!temp)
-			return ((t_list *) is_valid_fail(&result));
+			return (is_valid_fail(&result));
 		before_parse = ft_lstlast(result);
 		parse_val = parse_token(&result, temp);
 		free(temp);
 		if (!parse_val)
-			return ((t_list *) is_valid_fail(&result));
+			return (is_valid_fail(&result));
 		if (is_duplicated(result, before_parse))
-			return ((t_list *) is_valid_fail(&result));
+			return (is_valid_fail(&result));
 		arg_counter++;
 	}
-	return ((t_list *) result);
+	return (result);
 }
 
 int	validate_input(int argc, char **argv, t_list **result)

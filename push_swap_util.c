@@ -51,7 +51,7 @@ int	entered_algo(char *choice)
 	if (!ft_strncmp(choice, "--adaptive", 100))
 		return (4);
 	trim = ft_strtrim(choice, " ");
-	if (is_all_digits(trim))
+	if (ft_isdigit(trim[0]) || trim[0]== '-')
 	{
 		free(trim);
 		return (0);
