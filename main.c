@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/29 10:45:58 by absafi           ###   ########.fr       */
+/*   Updated: 2026/10/29 11:56:38 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,10 +93,10 @@ int	is_duplicated(t_list *result, t_list *before_parse)
 	return (0);
 }
 
-int	is_valid_fail(t_list **result)
+int	*is_valid_fail(t_list **result)
 {
 	ft_lstclear(result, del);
-	return (0);
+	return (NULL);
 }
 
 t_list	*is_valid(int argc, char **argv)
@@ -113,17 +113,17 @@ t_list	*is_valid(int argc, char **argv)
 	{
 		temp = ft_split(argv[arg_counter], ' ');
 		if (!temp)
-			return (is_valid_fail(&result));
+			return ((t_list *) is_valid_fail(&result));
 		before_parse = ft_lstlast(result);
 		parse_val = parse_token(&result, temp);
 		free(temp);
 		if (!parse_val)
-			return (is_valid_fail(&result));
+			return ((t_list *) is_valid_fail(&result));
 		if (is_duplicated(result, before_parse))
-			return (is_valid_fail(&result));
+			return ((t_list *) is_valid_fail(&result));
 		arg_counter++;
 	}
-	return (result);
+	return ((t_list *) result);
 }
 
 int	entered_algo(char *choice)
@@ -139,7 +139,7 @@ int	entered_algo(char *choice)
 	if (!ft_strncmp(choice, "--adaptive", 100))
 		return (4);
 	trim = ft_strtrim(choice, " ");
-	if (is_all_digit(trim))
+	if (is_all_digits(trim))
 	{
 		free(trim);
 		return (0);
@@ -178,26 +178,36 @@ int	validate_input(int argc, char **argv, t_list **result)
 
 int	algo_handler(int chosen_algo, t_list *result)
 {
+	/*
 	if (chosen_algo == 1)
-		return (simple_algo(&result));
+	return (simple_algo(&result));
 	if (chosen_algo == 2)
-		return (medium_algo(&result));
+	return (medium_algo(&result));
 	if (chosen_algo == 3)
-		return (complex_algo(&result));
+	return (complex_algo(&result));
 	if (chosen_algo == 4 || chosen_algo == 0)
-		return (adaptive_algo(&result));
+	return (adaptive_algo(&result));
 	return (0);
+	*/
 }
 
 int	main(int argc, char **argv)
 {
 	t_list	*result;
+	t_list	*dumb;
 	int		chosen_algo;
 
 	result = NULL;
 	chosen_algo = validate_input(argc, argv, &result);
 	if (chosen_algo != -1)
 		algo_handler(chosen_algo, result);
+	dumb = result;
+	while (dumb)
+	{
+		ft_putnbr_fd(*(int *)(dumb->content), 1);
+		ft_putchar_fd('\n', 1);
+		dumb = dumb->next;
+	}
 	ft_lstclear(&result, del);
 	return (0);
 }
