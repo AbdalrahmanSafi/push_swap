@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:57:49 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/29 13:31:59 by absafi           ###   ########.fr       */
+/*   Updated: 2026/10/30 20:07:19 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ int	entered_algo(char *choice)
 	if (!ft_strncmp(choice, "--adaptive", 100))
 		return (4);
 	trim = ft_strtrim(choice, " ");
-	if (ft_isdigit(trim[0]) || trim[0]== '-')
+	if (ft_isdigit(trim[0]) || trim[0] == '-')
 	{
 		free(trim);
 		return (0);

@@ -9,9 +9,19 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 SRCS = validation.c \
        validation2.c \
-       push_swap_util.c
+       push_swap_util.c \
+	   swap.c \
+	   push.c \
+	   rotate.c \
+	   reverse_rotate.c
 
 OBJS = $(SRCS:.c=.o)
+
+HEADERS = push_swap.h \
+          validation.h \
+          libft/libft.h \
+		  rules.h
+
 
 all: $(PROGRAM)
 
@@ -24,7 +34,7 @@ $(NAME): $(OBJS)
 $(PROGRAM): main.c $(NAME) $(LIBFT)
 	$(CC) $(CFLAGS) main.c $(NAME) $(LIBFT) -o $(PROGRAM)
 
-%.o: %.c push_swap.h validation.h libft/libft.h
+%.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
