@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:57:49 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/30 20:07:19 by absafi           ###   ########.fr       */
+/*   Updated: 2026/10/30 21:48:20 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,4 +58,33 @@ int	entered_algo(char *choice)
 	}
 	free(trim);
 	return (-1);
+}
+
+double	compute_disorder(t_list *list)
+{
+	size_t	mistakes;
+	size_t	total_pairs;
+	t_list	*fixed_node;
+	t_list	*dynamic_node;
+
+	if (!list)
+		return (0);
+	mistakes = 0;
+	total_pairs = 0;
+	fixed_node = list;
+	while (fixed_node)
+	{
+		dynamic_node = fixed_node->next;
+		while (dynamic_node)
+		{
+			total_pairs++;
+			if (*(int *)(fixed_node->content) > *(int *)(dynamic_node->content))
+				mistakes++;
+			dynamic_node = dynamic_node->next;
+		}
+		fixed_node = fixed_node->next;
+	}
+	if (!total_pairs)
+		return (0);
+	return ((double) mistakes / total_pairs);
 }

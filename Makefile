@@ -13,7 +13,11 @@ SRCS = validation.c \
 	   swap.c \
 	   push.c \
 	   rotate.c \
-	   reverse_rotate.c
+	   reverse_rotate.c \
+	   algo_simple.c \
+	   algo_medium.c \
+	   algo_complex.c \
+	   algo_adaptive.c
 
 OBJS = $(SRCS:.c=.o)
 

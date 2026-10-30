@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/30 20:32:05 by absafi           ###   ########.fr       */
+/*   Updated: 2026/10/30 21:44:56 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,14 @@
 int	algo_handler(int chosen_algo, t_list *result)
 {
 	chosen_algo = *(int *)(result->content);
-	/*
 	if (chosen_algo == 1)
-	return (simple_algo(&result));
+		return (algo_simple(&result));
 	if (chosen_algo == 2)
-	return (medium_algo(&result));
+		return (algo_medium(&result));
 	if (chosen_algo == 3)
-	return (complex_algo(&result));
+		return (algo_complex(&result));
 	if (chosen_algo == 4 || chosen_algo == 0)
-	return (adaptive_algo(&result));
-	*/
+		return (algo_adaptive(&result));
 	return (chosen_algo);
 }
 
