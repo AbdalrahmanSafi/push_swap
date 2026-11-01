@@ -6,13 +6,17 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 21:25:38 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/30 21:43:20 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/01 13:28:39 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	algo_simple(t_list **list)
+int	algo_simple(t_list **list, t_bench **bench)
 {
-	return (*(int *)(*list)->content);
+	ft_putstr_fd("\nalgo simple start\n", 1);
+	(*bench)->complexity = ft_strdup("n^2");
+	if (!(*bench)->complexity)
+		bench_fail(list, bench);
+	return (*(int *)(*list)->content + (*bench)->is_bunch);
 }

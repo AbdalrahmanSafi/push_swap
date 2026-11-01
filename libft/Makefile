@@ -45,7 +45,11 @@ SRCS = ft_atoi.c \
 	ft_lstdelone.c \
 	ft_lstclear.c \
 	ft_lstiter.c \
-	ft_lstmap.c
+	ft_lstmap.c \
+	ft_printf_utils.c \
+	ft_printf.c \
+	parsers_1.c \
+	parsers_2.c
 	
 OBJS = $(SRCS:.c=.o)
 

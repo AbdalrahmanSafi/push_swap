@@ -6,17 +6,18 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:59:56 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/01 11:34:33 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/01 13:56:47 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	validate_input_fail(t_bench **bench)
+void	validate_input_fail(t_bench **bench)
 {
-	free(*bench);
+	if (*bench)
+		free(*bench);
 	ft_putendl_fd("Error", 2);
-	return (-1);
+	exit(-1);
 }
 
 static t_list	*is_valid_fail(t_list **result)
@@ -68,7 +69,7 @@ int	validate_input(int argc, char **argv, t_list **result, t_bench **bench)
 	int	chosen_algo;
 
 	if (argc < 2)
-		return (validate_input_fail(bench));
+		validate_input_fail(bench);
 	(*bench) = malloc(sizeof(t_bench));
 	if (is_bench(argv[1], bench))
 	{
@@ -77,9 +78,9 @@ int	validate_input(int argc, char **argv, t_list **result, t_bench **bench)
 	}
 	chosen_algo = entered_algo(argv[1]);
 	if (argc == 2 && chosen_algo > 0)
-		return (validate_input_fail(bench));
+		validate_input_fail(bench);
 	if (chosen_algo == -1)
-		return (validate_input_fail(bench));
+		validate_input_fail(bench);
 	if (chosen_algo > 0)
 	{
 		argv++;
@@ -87,6 +88,6 @@ int	validate_input(int argc, char **argv, t_list **result, t_bench **bench)
 	}
 	*result = is_valid(argc, argv);
 	if (!*result)
-		return (validate_input_fail(bench));
+		validate_input_fail(bench);
 	return (chosen_algo);
 }

@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:57:49 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/31 20:20:23 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/01 14:06:54 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,4 +87,16 @@ double	compute_disorder(t_list *list)
 	if (!total_pairs)
 		return (0);
 	return ((double) mistakes / total_pairs);
+}
+
+int	bench_fail(t_list **list, t_bench **bench)
+{
+	if ((*bench)->strategy)
+		free((*bench)->strategy);
+	if ((*bench)->complexity)
+		free((*bench)->complexity);
+	free(*bench);
+	ft_lstclear(list, del);
+	ft_putendl_fd("Error", 1);
+	exit(-1);
 }
