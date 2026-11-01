@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/01 14:04:32 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/01 14:22:34 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	print_things(t_list *list, t_bench *bench)
 	t_list	*dumb;
 	int		disorder;
 
-	disorder = (int) bench->disorder * 10000;
+	disorder = (int)(bench->disorder * 10000);
 	if (bench->is_bunch)
 	{
 		ft_printf("Strategy: %s\n", bench->strategy);
