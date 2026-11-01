@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 21:18:00 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/01 14:45:13 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/01 14:56:22 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,10 @@
 int	algo_adaptive(t_list **list, t_bench **bench, double disorder)
 {
 	ft_putstr_fd("algo adaptive start\n", 1);
-	if ((*bench)->is_bunch)
-	{
-		if (!(*bench)->strategy)
-			return (bench_fail(list, bench));
-	}
+	if (!(*bench)->strategy)
+		return (bench_fail(list, bench));
 	if (disorder < 0.2)
-	{
 		return (algo_simple(list, bench));
-	}
 	if (disorder <= 2 && disorder < 0.5)
 		return (algo_medium(list, bench));
 	return (algo_complex(list, bench));

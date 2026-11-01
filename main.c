@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/01 14:40:57 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/01 14:57:01 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,8 @@ int	algo_handler(int chosen_algo, t_list **result, t_bench **bench)
 	double	disorder;
 
 	disorder = compute_disorder(*result);
-	if ((*bench)->is_bunch)
-	{
-		bench_set_strategy(chosen_algo, result, bench);
-		(*bench)->disorder = disorder;
-	}
+	bench_set_strategy(chosen_algo, result, bench);
+	(*bench)->disorder = disorder;
 	if (chosen_algo == 1)
 		return (algo_simple(result, bench));
 	if (chosen_algo == 2)
