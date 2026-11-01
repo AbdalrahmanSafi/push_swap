@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/01 14:22:34 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/01 14:40:57 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ int	main(int argc, char **argv)
 
 	result = NULL;
 	chosen_algo = validate_input(argc, argv, &result, &bench);
-	ft_printf("%d", chosen_algo);
+	ft_printf("algo: %d\n", chosen_algo);
 	algo_handler(chosen_algo, &result, &bench);
 	print_things(result, bench);
 	if (bench->strategy)
