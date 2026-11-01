@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mabuuals <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/30 02:06:25 by mabuuals          #+#    #+#             */
-/*   Updated: 2026/10/30 05:46:01 by mabuuals         ###   ########.fr       */
+/*   Created: 2026/10/30 02:06:25 by absafi            #+#    #+#             */
+/*   Updated: 2026/10/31 15:04:04 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "rules.h"
+#include "push_swap.h"
 
 void	rotate(t_list **stack)
 {

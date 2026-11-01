@@ -6,15 +6,15 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:59:56 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/29 13:35:18 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/01 11:34:33 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "validation.h"
 #include "push_swap.h"
 
-static int	validate_input_fail(void)
+static int	validate_input_fail(t_bench **bench)
 {
+	free(*bench);
 	ft_putendl_fd("Error", 2);
 	return (-1);
 }
@@ -25,7 +25,7 @@ static t_list	*is_valid_fail(t_list **result)
 	return (NULL);
 }
 
-t_list	*is_valid(int argc, char **argv)
+static t_list	*is_valid(int argc, char **argv)
 {
 	int		arg_counter;
 	int		parse_val;
@@ -52,17 +52,34 @@ t_list	*is_valid(int argc, char **argv)
 	return (result);
 }
 
-int	validate_input(int argc, char **argv, t_list **result)
+static int	is_bench(char *argv, t_bench **bench)
+{
+	if (!ft_strncmp(argv, "--bench", 100))
+	{
+		(*bench)->is_bunch = 1;
+		return (1);
+	}
+	(*bench)->is_bunch = 0;
+	return (0);
+}
+
+int	validate_input(int argc, char **argv, t_list **result, t_bench **bench)
 {
 	int	chosen_algo;
 
 	if (argc < 2)
-		return (validate_input_fail());
+		return (validate_input_fail(bench));
+	(*bench) = malloc(sizeof(t_bench));
+	if (is_bench(argv[1], bench))
+	{
+		argv++;
+		argc--;
+	}
 	chosen_algo = entered_algo(argv[1]);
-	if (argc == 2 && chosen_algo < 1)
-		return (validate_input_fail());
+	if (argc == 2 && chosen_algo > 0)
+		return (validate_input_fail(bench));
 	if (chosen_algo == -1)
-		return (validate_input_fail());
+		return (validate_input_fail(bench));
 	if (chosen_algo > 0)
 	{
 		argv++;
@@ -70,6 +87,6 @@ int	validate_input(int argc, char **argv, t_list **result)
 	}
 	*result = is_valid(argc, argv);
 	if (!*result)
-		return (validate_input_fail());
+		return (validate_input_fail(bench));
 	return (chosen_algo);
 }

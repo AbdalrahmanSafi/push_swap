@@ -6,11 +6,11 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 05:12:04 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/30 20:22:08 by absafi           ###   ########.fr       */
+/*   Updated: 2026/10/31 15:03:58 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "rules.h"
+#include "push_swap.h"
 
 void	reverse_rotate(t_list **stack)
 {

@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/30 21:44:56 by absafi           ###   ########.fr       */
+/*   Updated: 2026/10/31 20:21:35 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,15 @@ int	main(int argc, char **argv)
 {
 	t_list	*result;
 	t_list	*dumb;
+	t_bench	*bench;
 	int		chosen_algo;
 
 	result = NULL;
-	chosen_algo = validate_input(argc, argv, &result);
+	chosen_algo = validate_input(argc, argv, &result, &bench);
 	if (chosen_algo != -1)
+	{
 		algo_handler(chosen_algo, result);
+	}
 	dumb = result;
 	while (dumb)
 	{

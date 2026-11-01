@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mabuuals <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/30 01:25:30 by mabuuals          #+#    #+#             */
-/*   Updated: 2026/10/30 05:45:14 by mabuuals         ###   ########.fr       */
+/*   Created: 2026/10/30 01:25:30 by absafi            #+#    #+#             */
+/*   Updated: 2026/10/31 15:03:40 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "rules.h"
+#include "push_swap.h"
 
 void	push(t_list **transmitter, t_list **receiver)
 {

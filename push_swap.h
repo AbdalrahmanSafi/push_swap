@@ -6,24 +6,47 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 08:30:29 by absafi            #+#    #+#             */
-/*   Updated: 2026/10/30 21:33:56 by absafi           ###   ########.fr       */
+/*   Updated: 2026/10/31 20:12:59 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include "libft/libft.h"
-# include "validation.h"
-# include "rules.h"
+
+typedef struct s_bench
+{
+	int		is_bunch;
+	double	disorder;
+	char	*strategy;
+	char	*complexity;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
+
+}	t_bench;
 
 void	del(void *content);
 int		is_all_digits(char *str);
-int		validate_input(int argc, char **argv, t_list **result);
 int		entered_algo(char *choice);
 double	compute_disorder(t_list *list);
 int		algo_simple(t_list **list);
 int		algo_medium(t_list **list);
 int		algo_complex(t_list **list);
 int		algo_adaptive(t_list **list);
-
+void	swap(t_list **stack);
+void	push(t_list **transmitter, t_list **receiver);
+void	reverse_rotate(t_list **stack);
+void	rotate(t_list **stack);
+int		validate_input(int argc, char **argv, t_list **result, t_bench **bench);
+int		parse_token(t_list **result, char **temp);
+int		is_duplicated(t_list *result, t_list *before_parse);
 #endif

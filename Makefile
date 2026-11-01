@@ -22,10 +22,7 @@ SRCS = validation.c \
 OBJS = $(SRCS:.c=.o)
 
 HEADERS = push_swap.h \
-          validation.h \
           libft/libft.h \
-		  rules.h
-
 
 all: $(PROGRAM)
 

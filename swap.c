@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mabuuals <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 23:15:01 by mabuuals          #+#    #+#             */
-/*   Updated: 2026/10/30 05:45:01 by mabuuals         ###   ########.fr       */
+/*   Created: 2026/10/29 23:15:01 by absafi            #+#    #+#             */
+/*   Updated: 2026/10/31 15:04:47 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "rules.h"
+#include "push_swap.h"
 
 void	swap(t_list **stack)
 {
