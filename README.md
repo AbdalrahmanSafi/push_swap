@@ -1,1 +1,1 @@
-# push_swap
+shuf -i 0-9999 -n 500 > args.txt ; ./push_swap --bench --simple $(cat args.txt) 2> bench.txt | ./fedora_checker 

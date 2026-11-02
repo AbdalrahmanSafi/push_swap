@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:59:56 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/01 13:56:47 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/02 12:10:22 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,6 @@ int	validate_input(int argc, char **argv, t_list **result, t_bench **bench)
 
 	if (argc < 2)
 		validate_input_fail(bench);
-	(*bench) = malloc(sizeof(t_bench));
 	if (is_bench(argv[1], bench))
 	{
 		argv++;

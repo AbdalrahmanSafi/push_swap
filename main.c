@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/01 14:57:01 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/02 12:20:52 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,25 +46,72 @@ int	algo_handler(int chosen_algo, t_list **result, t_bench **bench)
 	return (chosen_algo);
 }
 
-void	print_things(t_list *list, t_bench *bench)
+void	print_things(t_list *stack, t_bench *bench)
 {
-	t_list	*dumb;
 	int		disorder;
+	t_list	*dumb;
 
 	disorder = (int)(bench->disorder * 10000);
 	if (bench->is_bunch)
 	{
-		ft_printf("Strategy: %s\n", bench->strategy);
-		ft_printf("Disorder: %d.%d%%\n", disorder / 100, disorder % 100);
-		ft_printf("Complexity: %s\n", bench->complexity);
+		ft_putstr_fd("Strategy:", 2);
+		ft_putstr_fd(bench->strategy, 2);
+		ft_putstr_fd("\nDisorder: ", 2);
+		ft_putnbr_fd(disorder / 100, 2);
+		ft_putchar_fd('.', 2);
+		ft_putnbr_fd(disorder % 100, 2);
+		ft_putchar_fd('%', 2);
+		ft_putstr_fd("\n", 2);
+		ft_putstr_fd("Complexity:", 2);
+		ft_putstr_fd(bench->complexity, 2);
+		ft_putchar_fd('\n', 2);
+		dumb = stack;
+		while (dumb)
+		{
+			ft_putnbr_fd(*(int *)(dumb->content), 2);
+			ft_putstr_fd(" ", 2);
+			dumb = dumb->next;
+		}
+		ft_putendl_fd("\n\nOperations:", 2);
+		ft_putstr_fd("\npa: ", 2);
+		ft_putnbr_fd(bench->pa, 2);
+		ft_putstr_fd("\tra: ", 2);
+		ft_putnbr_fd(bench->ra, 2);
+		ft_putstr_fd("\trra: ", 2);
+		ft_putnbr_fd(bench->rra, 2);
+		ft_putstr_fd("\tsa: ", 2);
+		ft_putnbr_fd(bench->sa, 2);
+		ft_putstr_fd("\npb: ", 2);
+		ft_putnbr_fd(bench->pb, 2);
+		ft_putstr_fd("\trb: ", 2);
+		ft_putnbr_fd(bench->rb, 2);
+		ft_putstr_fd("\trrb: ", 2);
+		ft_putnbr_fd(bench->rrb, 2);
+		ft_putstr_fd("\trrr: ", 2);
+		ft_putnbr_fd(bench->rrr, 2);
+		ft_putstr_fd("\tss: ", 2);
+		ft_putnbr_fd(bench->ss, 2);
 	}
-	dumb = list;
-	while (dumb)
+}
+
+void	init_bench(t_bench **bench)
+{
+	(*bench) = malloc(sizeof(t_bench));
+	if (!*bench)
 	{
-		ft_putnbr_fd(*(int *)(dumb->content), 1);
-		ft_putchar_fd('\n', 1);
-		dumb = dumb->next;
+		ft_putstr_fd("Error", 1);
+		exit(-1);
 	}
+	(*bench)->pa = 0;
+	(*bench)->ra = 0;
+	(*bench)->rra = 0;
+	(*bench)->sa = 0;
+	(*bench)->pb = 0;
+	(*bench)->rb = 0;
+	(*bench)->rrb = 0;
+	(*bench)->sb = 0;
+	(*bench)->rrr = 0;
+	(*bench)->ss = 0;
 }
 
 int	main(int argc, char **argv)
@@ -74,8 +121,8 @@ int	main(int argc, char **argv)
 	int		chosen_algo;
 
 	result = NULL;
+	init_bench(&bench);
 	chosen_algo = validate_input(argc, argv, &result, &bench);
-	ft_printf("algo: %d\n", chosen_algo);
 	algo_handler(chosen_algo, &result, &bench);
 	print_things(result, bench);
 	if (bench->strategy)
