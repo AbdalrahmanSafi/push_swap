@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   algo_simple_util.c                                 :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/04 11:26:23 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/12 09:32:32 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   algo_simple_util.c                                :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/04 11:26:23 by absafi           #+#    #+#              */
+/*   Updated: 2026/11/12 11:17:56 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,17 @@ void	rot_down(t_list **lst, size_t size, t_doubly **ops)
 		while ((*ops)->next)
 			*ops = (*ops)->next;
 	}
+}
+
+int	is_sorted(t_list *s_a)
+{
+	if (!s_a)
+		return (1);
+	while (s_a->next)
+	{
+		if (*(int *) s_a->content > *(int *) s_a->next->content)
+			return (0);
+		s_a = s_a->next;
+	}
+	return (1);
 }

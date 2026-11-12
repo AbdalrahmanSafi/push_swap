@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/12 09:06:52 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   main.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/27 00:00:28 by absafi           #+#    #+#              */
+/*   Updated: 2026/11/12 11:02:07 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,33 +46,10 @@ t_doubly	*handler(int ch, t_list **re, t_bench **be, t_doubly **ops)
 	return (0);
 }
 
-void	print_things(t_list *stack, t_bench *bench, t_doubly *ops)
+void	print_things(t_bench *bench, t_doubly *ops)
 {
-	int		disorder;
-	t_list	*dumb;
-
-	disorder = (int)(bench->disorder * 10000);
 	if (bench->is_bunch)
-	{
-		ft_putstr_fd("Strategy:", 2);
-		ft_putstr_fd(bench->strategy, 2);
-		ft_putstr_fd("\nDisorder: ", 2);
-		ft_putnbr_fd(disorder / 100, 2);
-		ft_putchar_fd('.', 2);
-		ft_putnbr_fd(disorder % 100, 2);
-		ft_putchar_fd('%', 2);
-		ft_putstr_fd("\n", 2);
-		ft_putstr_fd("Complexity:", 2);
-		ft_putstr_fd(bench->complexity, 2);
-		ft_putchar_fd('\n', 2);
-		dumb = stack;
-		while (dumb)
-		{
-			ft_putnbr_fd(*(int *)(dumb->content), 2);
-			ft_putstr_fd(" ", 2);
-			dumb = dumb->next;
-		}
-	}
+		print_bench(bench, ops);
 	if (ops)
 	{
 		ft_printf("%s", (char *)(ops->content));
@@ -117,7 +94,7 @@ int	main(int argc, char **argv)
 	init_bench(&bench);
 	chosen_algo = validate_input(argc, argv, &result, &bench);
 	handler(chosen_algo, &result, &bench, &ops);
-	print_things(result, bench, ops);
+	print_things(bench, ops);
 	if (bench->strategy)
 		free(bench->strategy);
 	if (bench->complexity)

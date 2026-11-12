@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 08:30:29 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/12 09:33:52 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 08:30:29 by absafi           #+#    #+#              */
+/*   Updated: 2026/11/12 11:18:15 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,5 +68,6 @@ void		optimizer(t_doubly **ops);
 void		re_push_to_a(t_list **stack_a, t_list **stack_b, t_doubly **ops);
 void		rot_up(t_list **lst, size_t size, t_doubly **ops);
 void		rot_down(t_list **lst, size_t size, t_doubly **ops);
-
+int			is_sorted(t_list *s_a);
+void		print_bench(t_bench *bench, t_doubly *ops);
 #endif
