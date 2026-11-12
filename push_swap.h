@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/29 08:30:29 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/12 11:18:15 by absafi          ###   ########.fr        */
+/*   Updated: 2026/11/12 11:49:08 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ void		push(t_list **transmitter, t_list **receiver);
 void		reverse_rotate(t_list **stack);
 void		rotate(t_list **stack);
 int			validate_input(int arc, char **arv, t_list **res, t_bench **b);
+void		validate_input_fail(t_bench **bench);
 int			parse_token(t_list **result, char **temp);
 int			is_duplicated(t_list *result, t_list *before_parse);
 int			fail(t_list **a, t_list **b, t_bench **ben, t_doubly **op);

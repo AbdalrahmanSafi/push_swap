@@ -1,22 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   validation.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 12:59:56 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/02 12:10:22 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   validation.c                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 12:59:56 by absafi           #+#    #+#              */
+/*   Updated: 2026/11/12 11:49:35 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	validate_input_fail(t_bench **bench)
+static void	validate_input_fail_only_program(t_bench **bench, char *argv)
 {
 	if (*bench)
 		free(*bench);
-	ft_putendl_fd("Error", 2);
+	ft_putstr_fd(argv, 1);
 	exit(-1);
 }
 
@@ -69,12 +69,14 @@ int	validate_input(int argc, char **argv, t_list **result, t_bench **bench)
 	int	chosen_algo;
 
 	if (argc < 2)
-		validate_input_fail(bench);
+		validate_input_fail_only_program(bench, *argv);
 	if (is_bench(argv[1], bench))
 	{
 		argv++;
 		argc--;
 	}
+	if (argc == 1)
+		validate_input_fail(bench);
 	chosen_algo = entered_algo(argv[1]);
 	if (argc == 2 && chosen_algo > 0)
 		validate_input_fail(bench);
