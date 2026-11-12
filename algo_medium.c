@@ -6,18 +6,70 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 21:25:15 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/11 13:21:22 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/12 14:43:04 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_doubly	*medium(t_list **list, t_bench **bench)
+static void	validation_bench_complexity(t_list **stack_a, t_bench **bench)
 {
-	ft_putstr_fd("\nalgo medium start\n", 1);
 	(*bench)->complexity = ft_strdup("O(n√n)");
 	if (!(*bench)->complexity)
-		fail(list, NULL, bench, NULL);
-	ft_printf("%d", *(int *)(*list)->content + (*bench)->is_bunch);
-	return (NULL);
+		fail(stack_a, NULL, bench, NULL);
+}
+
+static void	init(t_list **s_b, t_doubly **ops, t_doubly **ta)
+{
+	*s_b = NULL;
+	doubly_add_back(ops, "");
+	*ta = *ops;
+}
+
+static void	push_chunks(t_list **a, t_list **b, t_doubly **t, size_t cks)
+{
+	size_t	chunk_ind;
+	size_t	pos;
+
+	chunk_ind = 0;
+	while (*a)
+	{
+		pos = first_item_ind(*a, chunk_ind, cks);
+		if (pos == (size_t) ft_lstsize(*a))
+			chunk_ind++;
+		else
+		{
+			needed_rotate(a, pos, t, 1);
+			push(a, b);
+			doubly_add_back(t, "pb");
+		}
+	}
+}
+
+static void	re_push_to_a(t_list **s_a, t_list **s_b, t_doubly **ops)
+{
+	while (*s_b)
+	{
+		needed_rotate(s_b, max_ind(*s_b), ops, 0);
+		push(s_b, s_a);
+		doubly_add_back(ops, "pa");
+	}
+}
+
+t_doubly	*medium(t_list **s_a, t_bench **bench, t_doubly **ops)
+{
+	t_list		*s_b;
+	t_doubly	*tail;
+
+	validation_bench_complexity(s_a, bench);
+	if (!*s_a || is_sorted(*s_a))
+		return (NULL);
+	init(&s_b, ops, &tail);
+	push_chunks(s_a, &s_b, &tail, approximate_sqrt(ft_lstsize(*s_a)));
+	re_push_to_a(s_a, &s_b, &tail);
+	tail = *ops;
+	*ops = (*ops)->next;
+	(*ops)->prev = NULL;
+	doubly_delone(tail);
+	return (*ops);
 }

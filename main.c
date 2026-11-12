@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   main.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/27 00:00:28 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/12 11:02:07 by absafi          ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
+/*   Updated: 2026/11/12 14:27:07 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ t_doubly	*handler(int ch, t_list **re, t_bench **be, t_doubly **ops)
 	if (ch == 1)
 		return (simple(re, be, ops));
 	if (ch == 2)
-		return (medium(re, be));
+		return (medium(re, be, ops));
 	if (ch == 3)
 		return (complex(re, be));
 	if (ch == 4 || ch == 0)

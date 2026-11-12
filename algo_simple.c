@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   algo_simple.c                                     :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/30 21:25:38 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/12 11:13:38 by absafi          ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   algo_simple.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/30 21:25:38 by absafi            #+#    #+#             */
+/*   Updated: 2026/11/12 14:23:08 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,15 @@ static void	init(t_list **s_b, t_doubly **ops, t_doubly **ta)
 	*ta = *ops;
 }
 
+static void	re_push_to_a(t_list **stack_a, t_list **stack_b, t_doubly **ops)
+{
+	while (*stack_b)
+	{
+		push(stack_b, stack_a);
+		doubly_add_back(ops, "pa");
+	}
+}
+
 t_doubly	*simple(t_list **s_a, t_bench **bench, t_doubly **ops)
 {
 	t_list		*s_b;
@@ -60,13 +69,13 @@ t_doubly	*simple(t_list **s_a, t_bench **bench, t_doubly **ops)
 	validation_bench_complexity(s_a, bench);
 	init(&s_b, ops, &tail);
 	size = (size_t) ft_lstsize(*s_a);
-	while (*s_a && !is_sorted(*s_a))
+	while (*s_a)
 	{
 		counter = find_the_smallest(s_a);
 		if (counter > size / 2)
-			rot_up(s_a, size - counter, &tail);
+			rot_up(s_a, size - counter, &tail, 1);
 		else
-			rot_down(s_a, counter, &tail);
+			rot_down(s_a, counter, &tail, 1);
 		push(s_a, &s_b);
 		size--;
 		doubly_add_back(&tail, "pb");

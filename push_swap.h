@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/29 08:30:29 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/12 11:49:08 by absafi          ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/29 08:30:29 by absafi            #+#    #+#             */
+/*   Updated: 2026/11/12 14:24:25 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,18 @@ void		del(void *content);
 int			is_all_digits(char *str);
 int			entered_algo(char *choice);
 double		compute_disorder(t_list *list);
+int			is_sorted(t_list *s_a);
+void		print_bench(t_bench *bench, t_doubly *ops);
 t_doubly	*simple(t_list **s_a, t_bench **bench, t_doubly **ops);
-t_doubly	*medium(t_list **list, t_bench **bench);
+t_doubly	*medium(t_list **s_a, t_bench **bench, t_doubly **ops);
 t_doubly	*complex(t_list **list, t_bench **bench);
 t_doubly	*adaptive(t_list **s_a, t_bench **be, double dis, t_doubly **ops);
+size_t		first_item_ind(t_list *list, size_t chunk_ind, size_t chunks);
+size_t		max_ind(t_list *lst);
+int			approximate_sqrt(int value);
+void		needed_rotate(t_list **lst, size_t pos, t_doubly **ops, int flag);
+void		rot_up(t_list **lst, size_t size, t_doubly **ops, int flag);
+void		rot_down(t_list **lst, size_t size, t_doubly **ops, int flag);
 void		swap(t_list **stack);
 void		push(t_list **transmitter, t_list **receiver);
 void		reverse_rotate(t_list **stack);
@@ -62,13 +70,7 @@ int			doubly_add_back(t_doubly **lst, char *val);
 void		doubly_clear(t_doubly **lst);
 t_doubly	*doubly_last(t_doubly *lst);
 void		doubly_delone(t_doubly *lst);
-size_t		doubly_size(t_doubly *lst);
 void		doubly_replace(t_doubly *left, t_doubly *right, char *val);
 t_doubly	*doubly_new(void *content);
 void		optimizer(t_doubly **ops);
-void		re_push_to_a(t_list **stack_a, t_list **stack_b, t_doubly **ops);
-void		rot_up(t_list **lst, size_t size, t_doubly **ops);
-void		rot_down(t_list **lst, size_t size, t_doubly **ops);
-int			is_sorted(t_list *s_a);
-void		print_bench(t_bench *bench, t_doubly *ops);
 #endif

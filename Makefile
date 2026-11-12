@@ -22,7 +22,10 @@ SRCS = validation.c \
 	   doubly_list_utils1.c \
 	   doubly_list_utils2.c \
 	   optimizer.c \
-	   print_bench.c
+	   print_bench.c \
+	   algo_medium.c \
+	   algo_medium_util.c
+
 
 OBJS = $(SRCS:.c=.o)
 
