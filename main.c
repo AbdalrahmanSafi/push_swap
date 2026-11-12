@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/02 12:20:52 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/12 09:06:52 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,34 +19,34 @@ void	bench_set_strategy(int chosen_algo, t_list **result, t_bench **bench)
 	if (chosen_algo == 1)
 		(*bench)->strategy = ft_strdup("Simple");
 	if (chosen_algo == 2)
-		(*bench)->strategy = ft_strdup("Simple");
+		(*bench)->strategy = ft_strdup("Medium");
 	if (chosen_algo == 3)
-		(*bench)->strategy = ft_strdup("Simple");
+		(*bench)->strategy = ft_strdup("Complex");
 	if (chosen_algo == 4 || chosen_algo == 0)
 		(*bench)->strategy = ft_strdup("Adaptive");
 	if (!(*bench)->strategy)
-		bench_fail(result, bench);
+		fail(result, NULL, bench, NULL);
 }
 
-int	algo_handler(int chosen_algo, t_list **result, t_bench **bench)
+t_doubly	*handler(int ch, t_list **re, t_bench **be, t_doubly **ops)
 {
 	double	disorder;
 
-	disorder = compute_disorder(*result);
-	bench_set_strategy(chosen_algo, result, bench);
-	(*bench)->disorder = disorder;
-	if (chosen_algo == 1)
-		return (algo_simple(result, bench));
-	if (chosen_algo == 2)
-		return (algo_medium(result, bench));
-	if (chosen_algo == 3)
-		return (algo_complex(result, bench));
-	if (chosen_algo == 4 || chosen_algo == 0)
-		return (algo_adaptive(result, bench, disorder));
-	return (chosen_algo);
+	disorder = compute_disorder(*re);
+	bench_set_strategy(ch, re, be);
+	(*be)->disorder = disorder;
+	if (ch == 1)
+		return (simple(re, be, ops));
+	if (ch == 2)
+		return (medium(re, be));
+	if (ch == 3)
+		return (complex(re, be));
+	if (ch == 4 || ch == 0)
+		return (adaptive(re, be, disorder, ops));
+	return (0);
 }
 
-void	print_things(t_list *stack, t_bench *bench)
+void	print_things(t_list *stack, t_bench *bench, t_doubly *ops)
 {
 	int		disorder;
 	t_list	*dumb;
@@ -72,25 +72,16 @@ void	print_things(t_list *stack, t_bench *bench)
 			ft_putstr_fd(" ", 2);
 			dumb = dumb->next;
 		}
-		ft_putendl_fd("\n\nOperations:", 2);
-		ft_putstr_fd("\npa: ", 2);
-		ft_putnbr_fd(bench->pa, 2);
-		ft_putstr_fd("\tra: ", 2);
-		ft_putnbr_fd(bench->ra, 2);
-		ft_putstr_fd("\trra: ", 2);
-		ft_putnbr_fd(bench->rra, 2);
-		ft_putstr_fd("\tsa: ", 2);
-		ft_putnbr_fd(bench->sa, 2);
-		ft_putstr_fd("\npb: ", 2);
-		ft_putnbr_fd(bench->pb, 2);
-		ft_putstr_fd("\trb: ", 2);
-		ft_putnbr_fd(bench->rb, 2);
-		ft_putstr_fd("\trrb: ", 2);
-		ft_putnbr_fd(bench->rrb, 2);
-		ft_putstr_fd("\trrr: ", 2);
-		ft_putnbr_fd(bench->rrr, 2);
-		ft_putstr_fd("\tss: ", 2);
-		ft_putnbr_fd(bench->ss, 2);
+	}
+	if (ops)
+	{
+		ft_printf("%s", (char *)(ops->content));
+		ops = ops->next;
+	}
+	while (ops)
+	{
+		ft_printf("\n%s", (char *)(ops->content));
+		ops = ops->next;
 	}
 }
 
@@ -99,7 +90,7 @@ void	init_bench(t_bench **bench)
 	(*bench) = malloc(sizeof(t_bench));
 	if (!*bench)
 	{
-		ft_putstr_fd("Error", 1);
+		ft_putstr_fd("Error", 2);
 		exit(-1);
 	}
 	(*bench)->pa = 0;
@@ -116,20 +107,23 @@ void	init_bench(t_bench **bench)
 
 int	main(int argc, char **argv)
 {
-	t_list	*result;
-	t_bench	*bench;
-	int		chosen_algo;
+	t_list		*result;
+	t_bench		*bench;
+	t_doubly	*ops;
+	int			chosen_algo;
 
 	result = NULL;
+	ops = NULL;
 	init_bench(&bench);
 	chosen_algo = validate_input(argc, argv, &result, &bench);
-	algo_handler(chosen_algo, &result, &bench);
-	print_things(result, bench);
+	handler(chosen_algo, &result, &bench, &ops);
+	print_things(result, bench, ops);
 	if (bench->strategy)
 		free(bench->strategy);
 	if (bench->complexity)
 		free(bench->complexity);
 	free(bench);
 	ft_lstclear(&result, del);
+	doubly_clear(&ops);
 	return (0);
 }

@@ -17,7 +17,11 @@ SRCS = validation.c \
 	   algo_simple.c \
 	   algo_medium.c \
 	   algo_complex.c \
-	   algo_adaptive.c
+	   algo_adaptive.c \
+	   algo_simple_util.c \
+	   doubly_list_utils1.c \
+	   doubly_list_utils2.c \
+	   optimizer.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -33,10 +37,10 @@ $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
 $(PROGRAM): main.c $(NAME) $(LIBFT)
-	$(CC) $(CFLAGS) main.c $(NAME) $(LIBFT) -o $(PROGRAM)
+	$(CC) -g $(CFLAGS) main.c $(NAME) $(LIBFT) -o $(PROGRAM)
 
 %.o: %.c $(HEADERS)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) -g $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
