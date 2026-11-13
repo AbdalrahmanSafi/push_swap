@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/29 13:12:40 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/12 11:50:09 by absafi          ###   ########.fr        */
+/*   Updated: 2026/11/13 21:22:09 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,23 +32,28 @@ static int	parse_token_fail(t_list **result, int *content, char **temp)
 
 int	parse_token(t_list **result, char **temp)
 {
-	int		split_counter;
+	int		split_count;
 	int		*content;
 	t_list	*node;
 
-	split_counter = 0;
-	while (temp[split_counter])
+	split_count = 0;
+	while (temp[split_count])
 	{
 		content = malloc(sizeof(int));
-		if (!content || !is_all_digits(temp[split_counter]))
-			return (parse_token_fail(result, content, &temp[split_counter]));
-		*content = ft_atoi(temp[split_counter]);
+		if (!content || !is_all_digits(temp[split_count]))
+			return (parse_token_fail(result, content, &temp[split_count]));
+		if (ft_strlen(temp[split_count]) >= 10)
+		{
+			if (ft_strncmp(temp[split_count], "2147483647", 100) > 0)
+				return (parse_token_fail(result, content, &temp[split_count]));
+		}
+		*content = ft_atoi(temp[split_count]);
 		node = ft_lstnew(content);
 		if (!node)
-			return (parse_token_fail(result, content, &temp[split_counter]));
+			return (parse_token_fail(result, content, &temp[split_count]));
 		ft_lstadd_back(result, node);
-		free(temp[split_counter]);
-		split_counter++;
+		free(temp[split_count]);
+		split_count++;
 	}
 	return (1);
 }

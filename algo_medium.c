@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   algo_medium.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/30 21:25:15 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/12 14:43:04 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   algo_medium.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/30 21:25:15 by absafi           #+#    #+#              */
+/*   Updated: 2026/11/13 21:32:39 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,18 +30,21 @@ static void	push_chunks(t_list **a, t_list **b, t_doubly **t, size_t cks)
 {
 	size_t	chunk_ind;
 	size_t	pos;
+	size_t	size;
 
 	chunk_ind = 0;
+	size = (size_t) ft_lstsize(*a);
 	while (*a)
 	{
 		pos = first_item_ind(*a, chunk_ind, cks);
-		if (pos == (size_t) ft_lstsize(*a))
+		if (pos == size)
 			chunk_ind++;
 		else
 		{
 			needed_rotate(a, pos, t, 1);
 			push(a, b);
 			doubly_add_back(t, "pb");
+			size--;
 		}
 	}
 }
@@ -65,6 +68,8 @@ t_doubly	*medium(t_list **s_a, t_bench **bench, t_doubly **ops)
 	if (!*s_a || is_sorted(*s_a))
 		return (NULL);
 	init(&s_b, ops, &tail);
+	if (!replace_value_by_ind(*s_a))
+		fail(s_a, &s_b, bench, ops);
 	push_chunks(s_a, &s_b, &tail, approximate_sqrt(ft_lstsize(*s_a)));
 	re_push_to_a(s_a, &s_b, &tail);
 	tail = *ops;

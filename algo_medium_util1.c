@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   algo_medium_util.c                                 :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/12 14:14:54 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/12 14:20:43 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   algo_medium_util1.c                               :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/12 14:14:54 by absafi           #+#    #+#              */
+/*   Updated: 2026/11/13 20:49:53 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,24 +31,24 @@ size_t	first_item_ind(t_list *list, size_t chunk_ind, size_t chunks)
 
 size_t	max_ind(t_list *lst)
 {
-	size_t	i;
-	size_t	max_i;
-	int		max_v;
+	size_t	ind;
+	size_t	max_ind;
+	int		max_val;
 
-	i = 0;
-	max_i = 0;
-	max_v = *(int *)(lst->content);
+	ind = 0;
+	max_ind = 0;
+	max_val = *(int *)(lst->content);
 	while (lst)
 	{
-		if (*(int *)(lst->content) > max_v)
+		if (*(int *)(lst->content) > max_val)
 		{
-			max_v = *(int *)(lst->content);
-			max_i = i;
+			max_val = *(int *)(lst->content);
+			max_ind = ind;
 		}
-		i++;
+		ind++;
 		lst = lst->next;
 	}
-	return (max_i);
+	return (max_ind);
 }
 
 int	approximate_sqrt(int value)

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/12 14:27:07 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   main.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/27 00:00:28 by absafi           #+#    #+#              */
+/*   Updated: 2026/11/13 23:23:30 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ t_doubly	*handler(int ch, t_list **re, t_bench **be, t_doubly **ops)
 	disorder = compute_disorder(*re);
 	bench_set_strategy(ch, re, be);
 	(*be)->disorder = disorder;
+	if (ft_lstsize(*re) == 3)
+		return (sort_three(ch, re, be, ops));
 	if (ch == 1)
 		return (simple(re, be, ops));
 	if (ch == 2)
@@ -50,14 +52,9 @@ void	print_things(t_bench *bench, t_doubly *ops)
 {
 	if (bench->is_bunch)
 		print_bench(bench, ops);
-	if (ops)
-	{
-		ft_printf("%s", (char *)(ops->content));
-		ops = ops->next;
-	}
 	while (ops)
 	{
-		ft_printf("\n%s", (char *)(ops->content));
+		ft_printf("%s\n", (char *)(ops->content));
 		ops = ops->next;
 	}
 }

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 08:30:29 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/12 14:24:25 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 08:30:29 by absafi           #+#    #+#              */
+/*   Updated: 2026/11/13 22:49:09 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ size_t		first_item_ind(t_list *list, size_t chunk_ind, size_t chunks);
 size_t		max_ind(t_list *lst);
 int			approximate_sqrt(int value);
 void		needed_rotate(t_list **lst, size_t pos, t_doubly **ops, int flag);
+int			replace_value_by_ind(t_list *stack_a);
 void		rot_up(t_list **lst, size_t size, t_doubly **ops, int flag);
 void		rot_down(t_list **lst, size_t size, t_doubly **ops, int flag);
 void		swap(t_list **stack);
@@ -72,5 +73,5 @@ t_doubly	*doubly_last(t_doubly *lst);
 void		doubly_delone(t_doubly *lst);
 void		doubly_replace(t_doubly *left, t_doubly *right, char *val);
 t_doubly	*doubly_new(void *content);
-void		optimizer(t_doubly **ops);
+t_doubly	*sort_three(int ch, t_list **re, t_bench **be, t_doubly **ops);
 #endif

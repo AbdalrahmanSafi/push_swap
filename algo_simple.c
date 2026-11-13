@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   algo_simple.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/30 21:25:38 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/12 14:23:08 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   algo_simple.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/30 21:25:38 by absafi           #+#    #+#              */
+/*   Updated: 2026/11/13 23:00:11 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ t_doubly	*simple(t_list **s_a, t_bench **bench, t_doubly **ops)
 	validation_bench_complexity(s_a, bench);
 	init(&s_b, ops, &tail);
 	size = (size_t) ft_lstsize(*s_a);
-	while (*s_a)
+	while (*s_a && !is_sorted(*s_a))
 	{
 		counter = find_the_smallest(s_a);
 		if (counter > size / 2)
@@ -86,42 +86,3 @@ t_doubly	*simple(t_list **s_a, t_bench **bench, t_doubly **ops)
 	doubly_delone(tail);
 	return (*ops);
 }
-
-/*
-
-void	init_ops(t_list **s_a, t_list **s_b, t_doubly **ops, t_doubly **tail)
-{
-push(s_a, s_b);
-doubly_add_back(ops, "pb");
-tail = *ops;
-}
-
-t_doubly	*simple(t_list **s_a, t_bench **bench, t_doubly **ops)
-{
-t_list		*s_b;
-size_t		pos_a;
-size_t		size;
-size_t		size_b;
-t_doubly	**tail;
-
-validation_bench_complexity(s_a, bench);
-s_b = NULL;
-pos_a = 0;
-size_b = 0;
-size = (size_t) ft_lstsize(*s_a);
-init_ops(s_a, &s_b, ops, tail);
-while (*s_a)
-{
-pos_a = least_cost_ind(*s_a, s_b, size);
-if (pos_a > size / 2)
-rot_up(s_a, size - pos_a, tail, 1);
-else
-rot_down(s_a, pos_a, tail, 1);
-size--;
-sort_b(s_a, &s_b, tail, size_b);
-size_b++;
-}
-re_push_to_a(s_a, &s_b, tail);
-return (*ops);
-}
-*/

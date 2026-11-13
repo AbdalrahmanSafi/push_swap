@@ -24,7 +24,9 @@ SRCS = validation.c \
 	   optimizer.c \
 	   print_bench.c \
 	   algo_medium.c \
-	   algo_medium_util.c
+	   algo_medium_util1.c \
+	   algo_medium_util2.c \
+	   algo_sort_three.c
 
 
 OBJS = $(SRCS:.c=.o)
