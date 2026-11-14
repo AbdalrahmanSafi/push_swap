@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/30 21:25:15 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/13 21:32:39 by absafi          ###   ########.fr        */
+/*   Updated: 2026/11/14 21:40:22 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static void	push_chunks(t_list **a, t_list **b, t_doubly **t, size_t cks)
 
 	chunk_ind = 0;
 	size = (size_t) ft_lstsize(*a);
-	while (*a)
+	while (*a && !is_sorted(*a))
 	{
 		pos = first_item_ind(*a, chunk_ind, cks);
 		if (pos == size)
