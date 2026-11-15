@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:57:49 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/11 13:20:48 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/15 20:45:59 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,10 +91,6 @@ double	compute_disorder(t_list *list)
 
 int	fail(t_list **a, t_list **b, t_bench **bench, t_doubly **ops)
 {
-	if ((*bench)->strategy)
-		free((*bench)->strategy);
-	if ((*bench)->complexity)
-		free((*bench)->complexity);
 	free(*bench);
 	ft_lstclear(a, del);
 	ft_lstclear(b, del);

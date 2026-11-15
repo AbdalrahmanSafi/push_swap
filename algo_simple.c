@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   algo_simple.c                                     :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/30 21:25:38 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/13 23:00:11 by absafi          ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   algo_simple.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/30 21:25:38 by absafi            #+#    #+#             */
+/*   Updated: 2026/11/15 20:42:38 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static int	find_the_smallest(t_list **stack_a)
 
 static void	validation_bench_complexity(t_list **stack_a, t_bench **bench)
 {
-	(*bench)->complexity = ft_strdup("O(n²)");
+	(*bench)->complexity = "O(n²)";
 	if (!(*bench)->complexity)
 		fail(stack_a, NULL, bench, NULL);
 }

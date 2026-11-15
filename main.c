@@ -1,31 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   main.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/27 00:00:28 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/13 23:23:30 by absafi          ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/27 00:00:28 by absafi            #+#    #+#             */
+/*   Updated: 2026/11/15 20:41:05 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	bench_set_strategy(int chosen_algo, t_list **result, t_bench **bench)
+static void	bench_set_strategy(int chosen_algo, t_bench **bench)
 {
 	if (chosen_algo == -1)
 		return ;
 	if (chosen_algo == 1)
-		(*bench)->strategy = ft_strdup("Simple");
+		(*bench)->strategy = "Simple";
 	if (chosen_algo == 2)
-		(*bench)->strategy = ft_strdup("Medium");
+		(*bench)->strategy = "Medium";
 	if (chosen_algo == 3)
-		(*bench)->strategy = ft_strdup("Complex");
+		(*bench)->strategy = "Complex";
 	if (chosen_algo == 4 || chosen_algo == 0)
-		(*bench)->strategy = ft_strdup("Adaptive");
-	if (!(*bench)->strategy)
-		fail(result, NULL, bench, NULL);
+		(*bench)->strategy = "Adaptive";
 }
 
 t_doubly	*handler(int ch, t_list **re, t_bench **be, t_doubly **ops)
@@ -33,10 +31,12 @@ t_doubly	*handler(int ch, t_list **re, t_bench **be, t_doubly **ops)
 	double	disorder;
 
 	disorder = compute_disorder(*re);
-	bench_set_strategy(ch, re, be);
+	bench_set_strategy(ch, be);
 	(*be)->disorder = disorder;
 	if (ft_lstsize(*re) == 3)
 		return (sort_three(ch, re, be, ops));
+	if (ft_lstsize(*re) == 5)
+		return (sort_five(ch, re, be, ops));
 	if (ch == 1)
 		return (simple(re, be, ops));
 	if (ch == 2)
@@ -92,10 +92,6 @@ int	main(int argc, char **argv)
 	chosen_algo = validate_input(argc, argv, &result, &bench);
 	handler(chosen_algo, &result, &bench, &ops);
 	print_things(bench, ops);
-	if (bench->strategy)
-		free(bench->strategy);
-	if (bench->complexity)
-		free(bench->complexity);
 	free(bench);
 	ft_lstclear(&result, del);
 	doubly_clear(&ops);
