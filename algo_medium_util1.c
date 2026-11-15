@@ -6,27 +6,27 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/12 14:14:54 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/13 20:49:53 by absafi          ###   ########.fr        */
+/*   Updated: 2026/11/15 14:46:18 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-size_t	first_item_ind(t_list *list, size_t chunk_ind, size_t chunks)
+size_t	first_item_ind(t_list *list, size_t c_ind, size_t chunks)
 {
-	size_t	count_pos;
+	size_t	first_item;
 	size_t	val;
 
-	count_pos = 0;
+	first_item = 0;
 	while (list)
 	{
 		val = (size_t)(*(int *)(list->content));
-		if (val >= chunk_ind * chunks && val < (chunk_ind + 1) * chunks)
+		if (val >= c_ind * chunks && val < (c_ind + 1) * chunks)
 			break ;
-		count_pos++;
+		first_item++;
 		list = list->next;
 	}
-	return (count_pos);
+	return (first_item);
 }
 
 size_t	max_ind(t_list *lst)

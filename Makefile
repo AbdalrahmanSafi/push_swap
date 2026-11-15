@@ -21,7 +21,6 @@ SRCS = validation.c \
 	   algo_simple_util.c \
 	   doubly_list_utils1.c \
 	   doubly_list_utils2.c \
-	   optimizer.c \
 	   print_bench.c \
 	   algo_medium.c \
 	   algo_medium_util1.c \

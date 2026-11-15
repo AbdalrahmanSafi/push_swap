@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/30 21:25:15 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/14 21:40:22 by absafi          ###   ########.fr        */
+/*   Updated: 2026/11/15 14:46:27 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static void	push_chunks(t_list **a, t_list **b, t_doubly **t, size_t cks)
 
 	chunk_ind = 0;
 	size = (size_t) ft_lstsize(*a);
-	while (*a && !is_sorted(*a))
+	while (*a)
 	{
 		pos = first_item_ind(*a, chunk_ind, cks);
 		if (pos == size)
@@ -63,6 +63,8 @@ t_doubly	*medium(t_list **s_a, t_bench **bench, t_doubly **ops)
 {
 	t_list		*s_b;
 	t_doubly	*tail;
+	int			sqrt;
+	size_t		size;
 
 	validation_bench_complexity(s_a, bench);
 	if (!*s_a || is_sorted(*s_a))
@@ -70,7 +72,9 @@ t_doubly	*medium(t_list **s_a, t_bench **bench, t_doubly **ops)
 	init(&s_b, ops, &tail);
 	if (!replace_value_by_ind(*s_a))
 		fail(s_a, &s_b, bench, ops);
-	push_chunks(s_a, &s_b, &tail, approximate_sqrt(ft_lstsize(*s_a)));
+	size = ft_lstsize(*s_a);
+	sqrt = approximate_sqrt(size);
+	push_chunks(s_a, &s_b, &tail, size * 2 / (sqrt));
 	re_push_to_a(s_a, &s_b, &tail);
 	tail = *ops;
 	*ops = (*ops)->next;
