@@ -43,10 +43,10 @@ $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
 $(PROGRAM): main.c $(NAME) $(LIBFT)
-	$(CC) -g $(CFLAGS) main.c $(NAME) $(LIBFT) -o $(PROGRAM)
+	$(CC) $(CFLAGS) main.c $(NAME) $(LIBFT) -o $(PROGRAM)
 
 %.o: %.c $(HEADERS)
-	$(CC) -g $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
