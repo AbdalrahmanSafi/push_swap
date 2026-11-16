@@ -6,72 +6,70 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 21:25:15 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/15 20:43:57 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/16 13:13:54 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	init(t_list **s_b, t_doubly **ops, t_doubly **ta)
+static void	init(t_all **all)
 {
-	*s_b = NULL;
-	doubly_add_back(ops, "");
-	*ta = *ops;
+	(*all)->b = NULL;
+	doubly_add_back(all, "");
+	(*all)->tail = (*all)->ops;
 }
 
-static void	push_chunks(t_list **a, t_list **b, t_doubly **t, size_t cks)
+static void	push_chunks(t_all **all, size_t cks)
 {
 	size_t	chunk_ind;
 	size_t	pos;
 	size_t	size;
 
 	chunk_ind = 0;
-	size = (size_t) ft_lstsize(*a);
-	while (*a)
+	size = (size_t) ft_lstsize((*all)->a);
+	while ((*all)->a)
 	{
-		pos = first_item_ind(*a, chunk_ind, cks);
+		pos = first_item_ind((*all)->a, chunk_ind, cks);
 		if (pos == size)
 			chunk_ind++;
 		else
 		{
-			needed_rotate(a, pos, t, 1);
-			push(a, b);
-			doubly_add_back(t, "pb");
+			needed_rotate(all, &(*all)->a, pos, 1);
+			push(&(*all)->a, &(*all)->b);
+			doubly_add_back(all, "pb");
 			size--;
 		}
 	}
 }
 
-static void	re_push_to_a(t_list **s_a, t_list **s_b, t_doubly **ops)
+static void	re_push_to_a(t_all **all)
 {
-	while (*s_b)
+	while ((*all)->b)
 	{
-		needed_rotate(s_b, max_ind(*s_b), ops, 0);
-		push(s_b, s_a);
-		doubly_add_back(ops, "pa");
+		needed_rotate(all, &(*all)->b, max_ind((*all)->b), 0);
+		push(&(*all)->b, &(*all)->a);
+		doubly_add_back(all, "pa");
 	}
 }
 
-t_doubly	*medium(t_list **s_a, t_bench **bench, t_doubly **ops)
+t_doubly	*medium(t_all **all)
 {
-	t_list		*s_b;
-	t_doubly	*tail;
-	int			sqrt;
-	size_t		size;
+	int		sqrt;
+	size_t	size;
 
-	(*bench)->complexity = "O(n√n)";
-	if (!*s_a || is_sorted(*s_a))
+	(*all)->be->complexity = "O(n√n)";
+	if (!(*all)->a || is_sorted((*all)->a))
 		return (NULL);
-	init(&s_b, ops, &tail);
-	if (!replace_value_by_ind(*s_a))
-		fail(s_a, &s_b, bench, ops);
-	size = ft_lstsize(*s_a);
+	init(all);
+	if (!replace_value_by_ind((*all)->a))
+		fail(all);
+	size = ft_lstsize((*all)->a);
 	sqrt = approximate_sqrt(size);
-	push_chunks(s_a, &s_b, &tail, size * 2 / (sqrt));
-	re_push_to_a(s_a, &s_b, &tail);
-	tail = *ops;
-	*ops = (*ops)->next;
-	(*ops)->prev = NULL;
-	doubly_delone(tail);
-	return (*ops);
+	push_chunks(all, size * 2 / (sqrt));
+	re_push_to_a(all);
+	(*all)->tail = (*all)->ops;
+	(*all)->ops = (*all)->ops->next;
+	(*all)->ops->prev = NULL;
+	doubly_delone((*all)->tail);
+	return ((*all)->ops);
 }

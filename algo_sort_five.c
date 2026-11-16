@@ -6,28 +6,28 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:41:50 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/15 20:50:23 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/16 13:19:29 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	validation_bench_complexity(int ch, t_list **s_a, t_bench **bench)
+static void	validation_bench_complexity(int ch, t_all **all)
 {
 	if (ch == 1)
-		(*bench)->complexity = "O(n²)";
+		(*all)->be->complexity = "O(n²)";
 	else if (ch == 2)
-		(*bench)->complexity = "O(n√n)";
+		(*all)->be->complexity = "O(n√n)";
 	else if (ch == 3)
-		(*bench)->complexity = "O(n log(n))";
-	else if ((*bench)->disorder < 0.2)
-		(*bench)->complexity = "O(n²)";
-	else if ((*bench)->disorder >= 0.2 && (*bench)->disorder < 0.5)
-		(*bench)->complexity = "O(n√n)";
+		(*all)->be->complexity = "O(n log(n))";
+	else if ((*all)->be->disorder < 0.2)
+		(*all)->be->complexity = "O(n²)";
+	else if ((*all)->be->disorder >= 0.2 && (*all)->be->disorder < 0.5)
+		(*all)->be->complexity = "O(n√n)";
 	else
-		(*bench)->complexity = "O(n log(n))";
-	if (!(*bench)->complexity)
-		fail(s_a, NULL, bench, NULL);
+		(*all)->be->complexity = "O(n log(n))";
+	if (!(*all)->be->complexity)
+		fail(all);
 }
 
 static int	find_the_smallest(t_list **stack_a)
@@ -54,53 +54,49 @@ static int	find_the_smallest(t_list **stack_a)
 	return (the_smallest_ind);
 }
 
-static void	init(t_list **s_b, t_doubly **ops, t_doubly **ta)
+static void	init(t_all **all)
 {
-	*s_b = NULL;
-	doubly_add_back(ops, "");
-	*ta = *ops;
+	(*all)->b = NULL;
+	doubly_add_back(all, "");
+	(*all)->tail = (*all)->ops;
 }
 
-static void	push_smallest(t_list **a, t_list **b, t_doubly **tail, size_t size)
+static void	push_smallest(t_all **all, size_t size)
 {
 	size_t	counter;
 
-	counter = find_the_smallest(a);
+	counter = find_the_smallest(&(*all)->a);
 	if (counter > size / 2)
-		rot_up(a, size - counter, tail, 1);
+		rot_up(all, &(*all)->a, size - counter, 1);
 	else
-		rot_down(a, counter, tail, 1);
-	push(a, b);
-	doubly_add_back(tail, "pb");
+		rot_down(all, &(*all)->a, counter, 1);
+	push(&(*all)->a, &(*all)->b);
+	doubly_add_back(all, "pb");
 }
 
-t_doubly	*sort_five(int ch, t_list **re, t_bench **be, t_doubly **ops)
+t_doubly	*sort_five(int ch, t_all **all)
 {
-	t_list		*s_b;
 	size_t		size;
-	t_doubly	*tail;
 	t_doubly	*temp;
 
-	validation_bench_complexity(ch, re, be);
-	init(&s_b, ops, &tail);
+	validation_bench_complexity(ch, all);
+	init(all);
 	size = 5;
-	if (!is_sorted(*re))
+	if (!is_sorted((*all)->a))
 	{
 		while (size > 3)
 		{
-			push_smallest(re, &s_b, &tail, size);
+			push_smallest(all, size);
 			size--;
 		}
-		sort_three(ch, re, be, ops);
-		while (tail->next)
-			tail = tail->next;
-		push(&s_b, re);
-		push(&s_b, re);
-		doubly_add_back(&tail, "pa");
-		doubly_add_back(&tail, "pa");
+		sort_three(ch, all);
+		push(&(*all)->b, &(*all)->a);
+		push(&(*all)->b, &(*all)->a);
+		doubly_add_back(all, "pa");
+		doubly_add_back(all, "pa");
 	}
-	temp = *ops;
-	*ops = (*ops)->next;
+	temp = (*all)->ops;
+	(*all)->ops = (*all)->ops->next;
 	free(temp);
-	return (*ops);
+	return ((*all)->ops);
 }

@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 22:38:28 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/15 20:48:19 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/16 11:49:05 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,30 +31,41 @@ static void	validation_bench_complexity(int ch, t_bench **bench)
 	}
 }
 
-t_doubly	*sort_three(int ch, t_list **re, t_bench **be, t_doubly **ops)
+static int	first_two(int ch, t_all **all)
 {
-	validation_bench_complexity(ch, be);
-	if (is_sorted(*re))
-		return (*ops);
-	if (*(int *)((*re)->content) > *(int *)((*re)->next->content))
+	validation_bench_complexity(ch, &((*all)->be));
+	if (is_sorted((*all)->a))
+		return (1);
+	if (*(int *)(((*all)->a)->content) > *(int *)(((*all)->a)->next->content))
 	{
-		swap(re);
-		doubly_add_back(ops, "sa");
+		swap(&(*all)->a);
+		doubly_add_back(all, "sa");
 	}
-	if (*(int *)((*re)->content) > *(int *)((*re)->next->next->content))
+	return (0);
+}
+
+t_doubly	*sort_three(int ch, t_all **all)
+{
+	int	holder;
+
+	if (first_two(ch, all))
+		return ((*all)->ops);
+	holder = *(int *)(((*all)->a)->content);
+	if (holder > *(int *)(((*all)->a)->next->next->content))
 	{
-		reverse_rotate(re);
-		doubly_add_back(ops, "rra");
+		reverse_rotate((&(*all)->a));
+		doubly_add_back(all, "rra");
 	}
-	if (*(int *)((*re)->next->content) > *(int *)((*re)->next->next->content))
+	holder = *(int *)(((*all)->a)->next->content);
+	if (holder > *(int *)(((*all)->a)->next->next->content))
 	{
-		reverse_rotate(re);
-		doubly_add_back(ops, "rra");
+		reverse_rotate((&(*all)->a));
+		doubly_add_back(all, "rra");
 	}
-	if (*(int *)((*re)->content) > *(int *)((*re)->next->content))
+	if (*(int *)(((*all)->a)->content) > *(int *)(((*all)->a)->next->content))
 	{
-		swap(re);
-		doubly_add_back(ops, "sa");
+		swap((&(*all)->a));
+		doubly_add_back(all, "sa");
 	}
-	return (*ops);
+	return (((*all)->ops));
 }

@@ -6,45 +6,35 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 11:26:23 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/12 14:19:16 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/16 12:14:29 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rot_up(t_list **lst, size_t size, t_doubly **ops, int flag)
+void	rot_up(t_all **all, t_list **stack, size_t size, int flag)
 {
 	while (size)
 	{
-		reverse_rotate(lst);
+		reverse_rotate(stack);
 		if (flag)
-			doubly_add_back(ops, "rra");
+			doubly_add_back(all, "rra");
 		else
-			doubly_add_back(ops, "rrb");
+			doubly_add_back(all, "rrb");
 		size--;
-	}
-	if (*ops)
-	{
-		while ((*ops)->next)
-			*ops = (*ops)->next;
 	}
 }
 
-void	rot_down(t_list **lst, size_t size, t_doubly **ops, int flag)
+void	rot_down(t_all **all, t_list **stack, size_t size, int flag)
 {
 	while (size)
 	{
-		rotate(lst);
+		rotate(stack);
 		if (flag)
-			doubly_add_back(ops, "ra");
+			doubly_add_back(all, "ra");
 		else
-			doubly_add_back(ops, "rb");
+			doubly_add_back(all, "rb");
 		size--;
-	}
-	if (*ops)
-	{
-		while ((*ops)->next)
-			*ops = (*ops)->next;
 	}
 }
 

@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 21:25:38 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/15 20:42:38 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/16 13:13:21 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,53 +36,51 @@ static int	find_the_smallest(t_list **stack_a)
 	return (the_smallest_ind);
 }
 
-static void	validation_bench_complexity(t_list **stack_a, t_bench **bench)
+static void	validation_bench_complexity(t_all **all)
 {
-	(*bench)->complexity = "O(n²)";
-	if (!(*bench)->complexity)
-		fail(stack_a, NULL, bench, NULL);
+	(*all)->be->complexity = "O(n²)";
+	if (!(*all)->be->complexity)
+		fail(all);
 }
 
-static void	init(t_list **s_b, t_doubly **ops, t_doubly **ta)
+static void	init(t_all **all)
 {
-	*s_b = NULL;
-	doubly_add_back(ops, "");
-	*ta = *ops;
+	(*all)->b = NULL;
+	doubly_add_back(all, "");
+	(*all)->tail = (*all)->ops;
 }
 
-static void	re_push_to_a(t_list **stack_a, t_list **stack_b, t_doubly **ops)
+static void	re_push_to_a(t_all **all)
 {
-	while (*stack_b)
+	while ((*all)->b)
 	{
-		push(stack_b, stack_a);
-		doubly_add_back(ops, "pa");
+		push(&(*all)->b, &(*all)->a);
+		doubly_add_back(all, "pa");
 	}
 }
 
-t_doubly	*simple(t_list **s_a, t_bench **bench, t_doubly **ops)
+t_doubly	*simple(t_all **all)
 {
-	t_list		*s_b;
-	size_t		counter;
-	size_t		size;
-	t_doubly	*tail;
+	size_t	counter;
+	size_t	size;
 
-	validation_bench_complexity(s_a, bench);
-	init(&s_b, ops, &tail);
-	size = (size_t) ft_lstsize(*s_a);
-	while (*s_a && !is_sorted(*s_a))
+	validation_bench_complexity(all);
+	init(all);
+	size = (size_t) ft_lstsize((*all)->a);
+	while ((*all)->a && !is_sorted((*all)->a))
 	{
-		counter = find_the_smallest(s_a);
+		counter = find_the_smallest(&(*all)->a);
 		if (counter > size / 2)
-			rot_up(s_a, size - counter, &tail, 1);
+			rot_up(all, &(*all)->a, size - counter, 1);
 		else
-			rot_down(s_a, counter, &tail, 1);
-		push(s_a, &s_b);
+			rot_down(all, &(*all)->a, counter, 1);
+		push(&(*all)->a, &(*all)->b);
 		size--;
-		doubly_add_back(&tail, "pb");
+		doubly_add_back(all, "pb");
 	}
-	re_push_to_a(s_a, &s_b, &tail);
-	tail = *ops;
-	*ops = (*ops)->next;
-	doubly_delone(tail);
-	return (*ops);
+	re_push_to_a(all);
+	(*all)->tail = (*all)->ops;
+	(*all)->ops = (*all)->ops->next;
+	doubly_delone((*all)->tail);
+	return ((*all)->ops);
 }

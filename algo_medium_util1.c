@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:14:54 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/15 20:44:08 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/16 12:35:00 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,13 +61,13 @@ int	approximate_sqrt(int value)
 	return (counter);
 }
 
-void	needed_rotate(t_list **lst, size_t pos, t_doubly **ops, int flag)
+void	needed_rotate(t_all **all, t_list **stack, size_t pos, int flag)
 {
 	size_t	size;
 
-	size = ft_lstsize(*lst);
+	size = ft_lstsize(*stack);
 	if (pos > size / 2)
-		rot_up(lst, size - pos, ops, flag);
+		rot_up(all, stack, size - pos, flag);
 	else
-		rot_down(lst, pos, ops, flag);
+		rot_down(all, stack, pos, flag);
 }

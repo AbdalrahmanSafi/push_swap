@@ -1,36 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   validation2.c                                     :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/29 13:12:40 by absafi           #+#    #+#              */
-/*   Updated: 2026/11/13 21:22:09 by absafi          ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   validation2.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/29 13:12:40 by absafi            #+#    #+#             */
+/*   Updated: 2026/11/16 13:27:51 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	validate_input_fail(t_bench **bench)
-{
-	if (*bench)
-		free(*bench);
-	ft_putendl_fd("Error", 2);
-	exit(-1);
-}
-
-static int	parse_token_fail(t_list **result, int *content, char **temp)
+static void	parse_token_fail(t_all **all, int *content, char **temp)
 {
 	while (*temp)
 		free(*temp++);
 	if (content)
 		free(content);
-	ft_lstclear(result, del);
-	return (0);
+	fail(all);
 }
 
-int	parse_token(t_list **result, char **temp)
+int	parse_token(t_all **all, char **temp)
 {
 	int		split_count;
 	int		*content;
@@ -41,17 +32,17 @@ int	parse_token(t_list **result, char **temp)
 	{
 		content = malloc(sizeof(int));
 		if (!content || !is_all_digits(temp[split_count]))
-			return (parse_token_fail(result, content, &temp[split_count]));
+			parse_token_fail(all, content, &temp[split_count]);
 		if (ft_strlen(temp[split_count]) >= 10)
 		{
 			if (ft_strncmp(temp[split_count], "2147483647", 100) > 0)
-				return (parse_token_fail(result, content, &temp[split_count]));
+				parse_token_fail(all, content, &temp[split_count]);
 		}
 		*content = ft_atoi(temp[split_count]);
 		node = ft_lstnew(content);
 		if (!node)
-			return (parse_token_fail(result, content, &temp[split_count]));
-		ft_lstadd_back(result, node);
+			parse_token_fail(all, content, &temp[split_count]);
+		ft_lstadd_back(&(*all)->a, node);
 		free(temp[split_count]);
 		split_count++;
 	}
