@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/30 21:25:15 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/16 13:13:54 by absafi           ###   ########.fr       */
+/*   Created: 2026/11/16 15:18:37 by absafi            #+#    #+#             */
+/*   Updated: 2026/11/16 15:20:43 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,12 @@ static void	init(t_all **all)
 	(*all)->tail = (*all)->ops;
 }
 
-static void	push_chunks(t_all **all, size_t cks)
+static void	push_chunks(t_all **all, size_t cks, size_t size)
 {
 	size_t	chunk_ind;
 	size_t	pos;
-	size_t	size;
 
 	chunk_ind = 0;
-	size = (size_t) ft_lstsize((*all)->a);
 	while ((*all)->a)
 	{
 		pos = first_item_ind((*all)->a, chunk_ind, cks);
@@ -65,7 +63,7 @@ t_doubly	*medium(t_all **all)
 		fail(all);
 	size = ft_lstsize((*all)->a);
 	sqrt = approximate_sqrt(size);
-	push_chunks(all, size * 2 / (sqrt));
+	push_chunks(all, size * 2 / (sqrt), size);
 	re_push_to_a(all);
 	(*all)->tail = (*all)->ops;
 	(*all)->ops = (*all)->ops->next;
