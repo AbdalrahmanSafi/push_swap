@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:57:49 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/16 13:25:50 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/17 15:54:21 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,6 @@ int	fail(t_all **all)
 	ft_lstclear(&(*all)->b, del);
 	doubly_clear(&(*all)->ops);
 	free(*all);
-	ft_putendl_fd("Error\n", 2);
+	ft_putendl_fd("Error", 2);
 	exit(-1);
 }

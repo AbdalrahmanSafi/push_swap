@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 15:18:37 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/16 15:20:43 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/18 13:33:03 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,16 @@ static void	init(t_all **all)
 	(*all)->b = NULL;
 	doubly_add_back(all, "");
 	(*all)->tail = (*all)->ops;
+}
+
+static int	b_is_low(t_all *all, size_t chunk_ind, size_t chunks)
+{
+	size_t	val;
+
+	if (!all->b || !all->b->next)
+		return (0);
+	val = (size_t)(*(int *)(all->b->content));
+	return (val < chunk_ind * chunks + chunks / 2);
 }
 
 static void	push_chunks(t_all **all, size_t cks, size_t size)
@@ -36,17 +46,9 @@ static void	push_chunks(t_all **all, size_t cks, size_t size)
 			push(&(*all)->a, &(*all)->b);
 			doubly_add_back(all, "pb");
 			size--;
+			if (b_is_low(*all, chunk_ind, cks))
+				needed_rotate(all, &(*all)->b, 1, 0);
 		}
-	}
-}
-
-static void	re_push_to_a(t_all **all)
-{
-	while ((*all)->b)
-	{
-		needed_rotate(all, &(*all)->b, max_ind((*all)->b), 0);
-		push(&(*all)->b, &(*all)->a);
-		doubly_add_back(all, "pa");
 	}
 }
 
@@ -63,8 +65,8 @@ t_doubly	*medium(t_all **all)
 		fail(all);
 	size = ft_lstsize((*all)->a);
 	sqrt = approximate_sqrt(size);
-	push_chunks(all, size * 2 / (sqrt), size);
-	re_push_to_a(all);
+	push_chunks(all, sqrt * 2.5, size);
+	algo_medium_re_push_to_a(all);
 	(*all)->tail = (*all)->ops;
 	(*all)->ops = (*all)->ops->next;
 	(*all)->ops->prev = NULL;

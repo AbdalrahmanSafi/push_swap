@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 08:30:29 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/16 15:16:46 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/18 13:30:36 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,4 +72,6 @@ void		doubly_replace(t_doubly *left, t_doubly *right, char *val);
 t_doubly	*doubly_new(void *content);
 t_doubly	*sort_three(int ch, t_all **all);
 t_doubly	*sort_five(int ch, t_all **all);
+void		algo_medium_re_push_to_a(t_all **all);
+size_t		rotate_cost(size_t index, size_t stack_size);
 #endif

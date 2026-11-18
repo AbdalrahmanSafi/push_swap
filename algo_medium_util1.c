@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:14:54 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/16 14:44:46 by absafi           ###   ########.fr       */
+/*   Updated: 2026/11/17 22:43:13 by absafi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,8 @@ size_t	max_ind(t_list *lst)
 
 	ind = 0;
 	max_ind = 0;
+	if (!lst)
+		return (0);
 	max_val = *(int *)(lst->content);
 	while (lst)
 	{
