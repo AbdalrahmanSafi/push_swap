@@ -27,7 +27,15 @@ SRCS = validation.c \
 	   algo_medium_util2.c \
 	   algo_sort_three.c \
 	   algo_sort_five.c \
-	   algo_medium_re_push_to_a.c
+	   algo_medium_re_push_to_a.c\
+	   algo_complex.c\
+	   algo_complex_utils.c\
+	   algo_complex_move.c\
+	   algo_complex_check.c\
+	   algo_complex_small.c\
+	   algo_complex_ops.c\
+	   algo_complex_ops2.c
+
 
 
 OBJS = $(SRCS:.c=.o)
