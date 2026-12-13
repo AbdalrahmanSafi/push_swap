@@ -78,6 +78,7 @@ size_t		rotate_cost(size_t index, size_t stack_size);
 //checker
 int is_in_range(char    *numeral);
 int is_duplicate(char **numerals);
+int    is_valid_op(char    *str);
 void    filling_faild(char  **numerals, t_list **head);
 void    error();
 char    *join_args(int  argc, char  **argv);

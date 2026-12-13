@@ -47,4 +47,18 @@ int is_duplicate(char **numerals)
     }
     return (1);
 }
+int    is_valid_op(char    *str)
+{
+    int i;
+
+    i = 0;
+    const char ops[11][4] = {"rra", "rrb", "rrr", "ra", "rb", "rr", "pa", "pb","sa", "sp", "ss"};
+    while (i < 11)
+    {
+        if (!ft_strncmp(ops[i], str, 4))
+            return (0);
+        i++;
+    }
+    return (1);
+}
 
