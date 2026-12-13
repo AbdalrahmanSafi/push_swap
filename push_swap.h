@@ -13,7 +13,7 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include "libft/libft.h"
-
+# define BUFFER_SIZE 4
 typedef struct s_bench
 {
 	int		is_bench;
@@ -81,7 +81,12 @@ int is_duplicate(char **numerals);
 int    is_valid_op(char    *str);
 void    filling_faild(char  **numerals, t_list **head);
 void    error();
+void    free_splitted_args(char **args);
 char    *join_args(int  argc, char  **argv);
 char  **split_numerals(char *str);
-t_list  *fill_stack_a(char  **numerals);
+t_list  *fill_stack_a(int argc, char **argv);
+char	*get_next_line(int fd);
+char    *get_op();
+void    add_op(char  *op_str, t_list **ops);
+t_list    *ops_parser();
 #endif

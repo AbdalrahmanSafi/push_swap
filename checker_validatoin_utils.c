@@ -21,7 +21,7 @@ int is_in_range(char    *numeral)
     str = ft_itoa(ft_atoi(numeral));
     if(!str)
         error();
-    if (!ft_strncmp(str, numeral, 11))
+    if (!ft_strncmp(str, numeral, 12))
         i = 1;
     else 
         i = 0;
@@ -39,7 +39,7 @@ int is_duplicate(char **numerals)
         j = i + 1;
         while (numerals[j])
         {
-            if (!ft_strncmp(numerals[i], numerals[j], 11))
+            if (!ft_strncmp(numerals[i], numerals[j], 12))
                 return (0);
             j++;
         }
@@ -53,9 +53,12 @@ int    is_valid_op(char    *str)
 
     i = 0;
     const char ops[11][4] = {"rra", "rrb", "rrr", "ra", "rb", "rr", "pa", "pb","sa", "sp", "ss"};
+    if (ft_strlen(str) > 3)
+        return (0);
     while (i < 11)
     {
-        if (!ft_strncmp(ops[i], str, 4))
+        // comparing length could be a hidden bug
+        if (ft_strncmp(ops[i], str, 4) != 0)
             return (0);
         i++;
     }

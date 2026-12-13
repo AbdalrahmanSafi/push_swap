@@ -23,26 +23,72 @@
 // 2. comparing step
 // 3. output layout
 
-#include"push_swap.h"
-
-// int main(int argc, char **argv)
-// {
-//     t_list  *stack_a;
-//     t_list  *stack_b;
-//     if(argc < 2)
-//         exit(-1);
-//     fill_stack(argc, argv);
-// }
-#include <stdio.h>
 #include "push_swap.h"
 
+static void	exe_swap_push(t_list **a, t_list **b, char *op)
+{
+	if (!ft_strncmp(op, "sa", 3))
+		swap(a);
+	else if (!ft_strncmp(op, "sb", 3))
+		swap(b);
+	else if (!ft_strncmp(op, "ss", 3))
+	{
+		swap(a);
+		swap(b);
+	}
+	else if (!ft_strncmp(op, "pa", 3))
+		push(b, a);
+	else if (!ft_strncmp(op, "pb", 3))
+		push(a, b);
+    else 
+        return ;
+}
+
+static void	exe_rotate(t_list **a, t_list **b, char *op)
+{
+	if (!ft_strncmp(op, "ra", 3))
+		rotate(a);
+	else if (!ft_strncmp(op, "rb", 3))
+		rotate(b);
+	else if (!ft_strncmp(op, "rr", 3))
+	{
+		rotate(a);
+		rotate(b);
+	}
+	else if (!ft_strncmp(op, "rra", 4))
+		reverse_rotate(a);
+	else if (!ft_strncmp(op, "rrb", 4))
+		reverse_rotate(b);
+	else if (!ft_strncmp(op, "rrr", 4))
+	{
+		reverse_rotate(a);
+		reverse_rotate(b);
+    }
+    else 
+        return ;
+}
+static void	exe_operations(t_list **a, t_list **b, t_list *ops)
+{
+	while (ops)
+	{
+        exe_swap_push(a, b, ops->content);
+        exe_rotate(a, b, ops->content);
+		ops = ops->next;
+	}
+}
 int main(int argc, char **argv)
 {
-    int i;
     t_list *stack_a;
+    t_list *stack_b;
+    t_list *ops;
 
     if(argc < 2)
          exit(-1);
-    stack_a = fill_stack_a(split_numerals(join_args(argc, argv)));
-    // test parsing process!
+    stack_a = fill_stack_a(argc, argv);
+    ops = ops_parser();
+    exe_operations(&stack_a, &stack_b, ops);
+    if(is_sorted(stack_a) && !ft_lstsize(stack_b))
+        ft_putendl_fd("OK", 1);
+    else 
+        ft_putendl_fd("KO", 1);
 }

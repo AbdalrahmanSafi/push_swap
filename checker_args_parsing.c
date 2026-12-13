@@ -14,7 +14,7 @@ static char     *join_free(char *vault, char *arg)
         free(temp);
         return (joined);
 }
-static  void    free_splitted_args(char **args)
+void    free_splitted_args(char **args)
 {
     int i;
 
@@ -33,8 +33,8 @@ char    *join_args(int  argc, char  **argv)
     joined_args = NULL;
     while (i < argc)
     {
-        joined_args = join_free(join_args, argv[i]);
-        if (!join_args)
+        joined_args = join_free(joined_args, argv[i]);
+        if (!joined_args)
             error();
         i++;
     }
@@ -59,18 +59,25 @@ char  **split_numerals(char *str)
         i++;
     }
         if(is_duplicate(numerals))
-            error();
+            {
+                free_splitted_args(numerals);
+                error();
+            }
     return(numerals);
 }
 
-t_list  *fill_stack_a(char **numerals)
+t_list  *fill_stack_a(int argc, char **argv)
 {
     t_list *stack_a;
     t_list *temp;
+    char **numerals;
+    char *joind_args;  
     int i;
 
     i = 0;
-    stack_a = ft_lstnew(atoi(numerals[i++]));
+    joind_args = join_args(argc, argv);
+    numerals = split_numerals(joind_args);
+    stack_a = ft_lstnew((void *)(intptr_t)ft_atoi(numerals[i++]));
     if (!stack_a)
         filling_faild(numerals, NULL);
     while (numerals[i])
@@ -81,5 +88,7 @@ t_list  *fill_stack_a(char **numerals)
         ft_lstadd_back(&stack_a, temp);
         i++;
     }
+    free(joind_args);
+    free_splitted_args(numerals);
     return (stack_a);
 }
