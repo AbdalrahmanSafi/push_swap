@@ -74,4 +74,13 @@ t_doubly	*sort_three(int ch, t_all **all);
 t_doubly	*sort_five(int ch, t_all **all);
 void		algo_medium_re_push_to_a(t_all **all);
 size_t		rotate_cost(size_t index, size_t stack_size);
+
+//checker
+int is_in_range(char    *numeral);
+int is_duplicate(char **numerals);
+void    filling_faild(char  **numerals, t_list **head);
+void    error();
+char    *join_args(int  argc, char  **argv);
+char  **split_numerals(char *str);
+t_list  *fill_stack_a(char  **numerals);
 #endif
