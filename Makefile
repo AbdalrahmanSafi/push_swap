@@ -1,5 +1,6 @@
 NAME = push_swap.a
 PROGRAM = push_swap
+BONUS_PROGRAM = checker
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
@@ -36,9 +37,15 @@ SRCS = validation.c \
 	   algo_complex_ops.c\
 	   algo_complex_ops2.c
 
-
+SRCS_BONUS = checker.c \
+	get_next_line.c \
+	checker_validatoin_utils.c \
+	checker_args_parsing.c \
+	checker_ops_parsing.c \
+	checker_args_parsing_2.c
 
 OBJS = $(SRCS:.c=.o)
+OBJS_BONUS = $(SRCS_BONUS:.c=.o)
 
 HEADERS = push_swap.h \
           libft/libft.h \
@@ -53,18 +60,23 @@ $(NAME): $(OBJS)
 
 $(PROGRAM): main.c $(NAME) $(LIBFT)
 	$(CC) $(CFLAGS) main.c $(NAME) $(LIBFT) -o $(PROGRAM)
+	
+bonus: $(BONUS_PROGRAM)
+
+$(BONUS_PROGRAM): $(OBJS_BONUS) $(NAME) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJS_BONUS) $(NAME) $(LIBFT) -o $(BONUS_PROGRAM)
 
 %.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	rm -f $(OBJS) $(OBJS_BONUS) main.o
 	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
-	rm -f $(NAME) $(PROGRAM)
+	rm -f $(NAME) $(PROGRAM) $(BONUS_PROGRAM)
 	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re

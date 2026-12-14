@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 08:30:29 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/18 13:30:36 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 08:30:29 by absafi           #+#    #+#              */
+/*   Updated: 2026/12/14 20:10:31 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,4 +112,19 @@ void		op_rb(t_all **all);
 void		op_rra(t_all **all);
 void		op_rrb(t_all **all);
 void		record_op(t_all **all, char *op);
+int			is_in_range(char *numeral);
+int			is_duplicate(char **numerals);
+int			is_valid_op(char *str);
+void		filling_faild(char **numerals, t_list **head);
+void		error(void);
+void		free_splitted_args(char **args);
+char		*join_args(int argc, char **argv);
+char		**split_numerals(char *str);
+t_list		*fill_stack_a(int argc, char **argv);
+char		*get_next_line(int fd, t_list **ops);
+void		add_op(char *op_str, t_list **ops);
+t_list		*ops_parser(void);
+void		is_valid_checker(int argc, char **argv, t_all **all);
+void		parse_token_fail(t_all **all, int *content, char **temp);
+int			check_int_max(char *val);
 #endif

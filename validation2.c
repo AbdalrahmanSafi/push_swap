@@ -1,24 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   validation2.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 13:12:40 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/16 13:27:51 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   validation2.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 13:12:40 by absafi           #+#    #+#              */
+/*   Updated: 2026/12/14 20:12:04 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	parse_token_fail(t_all **all, int *content, char **temp)
+void	parse_token_fail(t_all **all, int *content, char **temp)
 {
 	while (*temp)
 		free(*temp++);
 	if (content)
 		free(content);
 	fail(all);
+}
+
+int	check_int_max(char *val)
+{
+	int		int_val;
+	char	*str_val_temp;
+	int		result;
+
+	if (ft_strlen(val) > 11)
+		return (0);
+	int_val = ft_atoi(val);
+	str_val_temp = ft_itoa(int_val);
+	result = 0;
+	if (!ft_strncmp(str_val_temp, val, 100))
+		result = 1;
+	free(str_val_temp);
+	return (result);
 }
 
 int	parse_token(t_all **all, char **temp)
