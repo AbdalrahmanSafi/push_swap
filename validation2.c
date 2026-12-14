@@ -6,13 +6,13 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/29 13:12:40 by absafi           #+#    #+#              */
-/*   Updated: 2026/12/14 15:38:12 by absafi          ###   ########.fr        */
+/*   Updated: 2026/12/14 18:34:45 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	parse_token_fail(t_all **all, int *content, char **temp)
+void	parse_token_fail(t_all **all, int *content, char **temp)
 {
 	while (*temp)
 		free(*temp++);
@@ -21,7 +21,7 @@ static void	parse_token_fail(t_all **all, int *content, char **temp)
 	fail(all);
 }
 
-static int	check_int_max(char *val)
+int	check_int_max(char *val)
 {
 	int		int_val;
 	char	*str_val_temp;

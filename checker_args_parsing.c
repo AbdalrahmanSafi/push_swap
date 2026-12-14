@@ -6,24 +6,20 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/14 15:56:33 by absafi           #+#    #+#              */
-/*   Updated: 2026/12/14 17:26:16 by absafi          ###   ########.fr        */
+/*   Updated: 2026/12/14 19:33:22 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static char	*join_free(char *vault, char *arg)
+static void	free_stack_and_content(t_list *stack_a, int *content, char **temp)
 {
-	char	*joined;
-	char	*temp;
-
-	if (!vault)
-		return (ft_strdup(arg));
-	temp = ft_strjoin(vault, " ");
-	joined = ft_strjoin(temp, arg);
-	free(vault);
-	free(temp);
-	return (joined);
+	ft_lstclear(&stack_a, del);
+	if (content)
+		free(content);
+	while (*temp)
+		free(*temp++);
+	error();
 }
 
 void	free_splitted_args(char **args)
@@ -36,74 +32,49 @@ void	free_splitted_args(char **args)
 	free(args);
 }
 
-char	*join_args(int argc, char **argv)
-{
-	int		i;
-	char	*joined_args;
-
-	i = 1;
-	joined_args = NULL;
-	while (i < argc)
-	{
-		joined_args = join_free(joined_args, argv[i]);
-		if (!joined_args)
-			error();
-		i++;
-	}
-	return (joined_args);
-}
-
-char	**split_numerals(char *str)
-{
-	char	**numerals;
-	int		i;
-
-	numerals = ft_split(str, ' ');
-	if (!numerals)
-		error();
-	i = 0;
-	while (numerals[i])
-	{
-		if (!(is_all_digits(numerals[i]) && is_in_range(numerals[i])))
-		{
-			free_splitted_args(numerals);
-			error();
-		}
-		i++;
-	}
-	if (!is_duplicate(numerals))
-	{
-		free_splitted_args(numerals);
-		error();
-	}
-	return (numerals);
-}
-
-t_list	*fill_stack_a(int argc, char **argv, int temp_ptr)
+t_list	*fill_stack_a_2(char **temp)
 {
 	t_list	*stack_a;
-	t_list	*temp;
-	char	**numerals;
-	char	*joind_args;
-	int		i;
+	int		split_count;
+	int		*content;
+	t_list	*node;
 
-	i = 0;
-	joind_args = join_args(argc, argv);
-	numerals = split_numerals(joind_args);
-	temp_ptr = ft_atoi(numerals[i++]);
-	stack_a = ft_lstnew(&temp_ptr);
-	if (!stack_a)
-		filling_faild(numerals, NULL);
-	while (numerals[i])
+	split_count = 0;
+	stack_a = NULL;
+	while (temp[split_count])
 	{
-		temp_ptr = ft_atoi(numerals[i]);
-		temp = ft_lstnew(&temp_ptr);
-		if (!temp)
-			filling_faild(numerals, &stack_a);
-		ft_lstadd_back(&stack_a, temp);
-		i++;
+		content = malloc(sizeof(int));
+		if (!content || !is_all_digits(temp[split_count]))
+			free_stack_and_content(stack_a, content, &temp[split_count]);
+		if (!check_int_max(temp[split_count]))
+			free_stack_and_content(stack_a, content, &temp[split_count]);
+		*content = ft_atoi(temp[split_count]);
+		node = ft_lstnew(content);
+		if (!node)
+			free_stack_and_content(stack_a, content, &temp[split_count]);
+		ft_lstadd_back(&stack_a, node);
+		split_count++;
 	}
-	free(joind_args);
-	free_splitted_args(numerals);
+	return (stack_a);
+}
+
+t_list	*fill_stack_a(int argc, char **argv)
+{
+	char	*joined_args;
+	char	**temp;
+	t_list	*stack_a;
+
+	joined_args = join_args(argc, argv);
+	if (!joined_args)
+		error();
+	temp = split_numerals(joined_args);
+	if (!temp)
+	{
+		free(joined_args);
+		error();
+	}
+	stack_a = fill_stack_a_2(temp);
+	free_splitted_args(temp);
+	free(joined_args);
 	return (stack_a);
 }

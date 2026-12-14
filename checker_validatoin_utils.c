@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/14 15:23:23 by absafi           #+#    #+#              */
-/*   Updated: 2026/12/14 17:11:29 by absafi          ###   ########.fr        */
+/*   Updated: 2026/12/14 19:05:26 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,17 +65,22 @@ int	is_duplicate(char **numerals)
 
 int	is_valid_op(char *str)
 {
-	if (!ft_strncmp("rra", str, 3) || !ft_strncmp("rrb", str, 3))
+	int	len;
+
+	len = ft_strlen(str) - 1;
+	if (len < 2 || len > 3)
+		return (0);
+	if (!ft_strncmp("rra", str, len) || !ft_strncmp("rrb", str, len))
 		return (1);
-	if (!ft_strncmp("rrr", str, 3) || !ft_strncmp("ra", str, 2))
+	if (!ft_strncmp("rrr", str, len) || !ft_strncmp("ra", str, len))
 		return (1);
-	if (!ft_strncmp("rb", str, 2) || !ft_strncmp("rr", str, 2))
+	if (!ft_strncmp("rb", str, len) || !ft_strncmp("rr", str, len))
 		return (1);
-	if (!ft_strncmp("pa", str, 2) || !ft_strncmp("pb", str, 2))
+	if (!ft_strncmp("pa", str, len) || !ft_strncmp("pb", str, len))
 		return (1);
-	if (!ft_strncmp("sa", str, 2) || !ft_strncmp("ss", str, 2))
+	if (!ft_strncmp("sa", str, len) || !ft_strncmp("ss", str, len))
 		return (1);
-	if (!ft_strncmp("sb", str, 2))
+	if (!ft_strncmp("sb", str, len))
 		return (1);
 	return (0);
 }

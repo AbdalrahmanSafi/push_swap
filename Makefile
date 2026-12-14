@@ -33,7 +33,8 @@ SRCS_BONUS = checker.c \
 	get_next_line.c \
 	checker_validatoin_utils.c \
 	checker_args_parsing.c \
-	checker_ops_parsing.c
+	checker_ops_parsing.c \
+	checker_args_parsing_2.c
 
 OBJS = $(SRCS:.c=.o)
 OBJS_BONUS = $(SRCS_BONUS:.c=.o)
