@@ -38,6 +38,27 @@ typedef struct s_all
 	t_doubly	*tail;
 }	t_all;
 
+typedef enum e_loc
+{
+	TOP_A,
+	BOTTOM_A,
+	TOP_B,
+	BOTTOM_B
+}	t_loc;
+
+typedef struct s_chunk
+{
+	t_loc	loc;
+	int		size;
+}	t_chunk;
+
+typedef struct s_split
+{
+	t_chunk	min;
+	t_chunk	mid;
+	t_chunk	max;
+}	t_split;
+
 void		del(void *content);
 int			is_all_digits(char *str);
 int			entered_algo(char *choice);
@@ -74,4 +95,21 @@ t_doubly	*sort_three(int ch, t_all **all);
 t_doubly	*sort_five(int ch, t_all **all);
 void		algo_medium_re_push_to_a(t_all **all);
 size_t		rotate_cost(size_t index, size_t stack_size);
+int			node_rank(t_list *node);
+t_list		*stack_of(t_all **all, t_loc loc);
+int			front_value(t_all **all, t_loc loc);
+t_list		*chunk_head(t_all **all, t_chunk *chunk);
+int			chunk_max(t_all **all, t_chunk *chunk);
+int			is_chunk_sorted(t_all **all, t_chunk *chunk);
+void		normalize_loc(t_all **all, t_chunk *chunk);
+void		move_from_to(t_all **all, t_loc from, t_loc to);
+void		easy_sort(t_all **all, t_chunk *chunk);
+void		op_sa(t_all **all);
+void		op_pa(t_all **all);
+void		op_pb(t_all **all);
+void		op_ra(t_all **all);
+void		op_rb(t_all **all);
+void		op_rra(t_all **all);
+void		op_rrb(t_all **all);
+void		record_op(t_all **all, char *op);
 #endif
