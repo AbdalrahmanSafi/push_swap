@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   validation2.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 13:12:40 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/16 13:27:51 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   validation2.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 13:12:40 by absafi           #+#    #+#              */
+/*   Updated: 2026/12/14 15:38:12 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,23 @@ static void	parse_token_fail(t_all **all, int *content, char **temp)
 	fail(all);
 }
 
+static int	check_int_max(char *val)
+{
+	int		int_val;
+	char	*str_val_temp;
+	int		result;
+
+	if (ft_strlen(val) > 11)
+		return (0);
+	int_val = ft_atoi(val);
+	str_val_temp = ft_itoa(int_val);
+	result = 0;
+	if (!ft_strncmp(str_val_temp, val, 100))
+		result = 1;
+	free(str_val_temp);
+	return (result);
+}
+
 int	parse_token(t_all **all, char **temp)
 {
 	int		split_count;
@@ -33,11 +50,8 @@ int	parse_token(t_all **all, char **temp)
 		content = malloc(sizeof(int));
 		if (!content || !is_all_digits(temp[split_count]))
 			parse_token_fail(all, content, &temp[split_count]);
-		if (ft_strlen(temp[split_count]) >= 10)
-		{
-			if (ft_strncmp(temp[split_count], "2147483647", 100) > 0)
-				parse_token_fail(all, content, &temp[split_count]);
-		}
+		if (!check_int_max(temp[split_count]))
+			parse_token_fail(all, content, &temp[split_count]);
 		*content = ft_atoi(temp[split_count]);
 		node = ft_lstnew(content);
 		if (!node)

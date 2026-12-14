@@ -1,21 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*   get_next_line.c                                   :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: mabuuals <mabuuals@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/12 13:25:15 by mabuuals         #+#    #+#              */
-/*   Updated: 2026/10/19 12:46:20 by mabuuals         ###   ########.fr       */
+/*   Created: 2026/10/12 13:25:15 by absafi           #+#    #+#              */
+/*   Updated: 2026/12/14 16:28:08 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static char	*fail_gnl(char *a, char *b)
+static char	*fail_gnl(char *a, char *b, t_list **ops)
 {
 	free(a);
 	free(b);
+	if (ops)
+		ft_lstclear(ops, del);
 	return (NULL);
 }
 
@@ -30,30 +32,30 @@ static char	*join_free(char *vault, char *buf)
 	return (joined);
 }
 
-static char	*read_vault(char *vault, int fd)
+static char	*read_vault(char *vault, int fd, t_list **ops)
 {
 	char	*buf;
 	int		bytes;
 
-	buf = malloc(BUFFER_SIZE + 1);
+	buf = malloc(4 + 1);
 	if (!buf)
-		return (fail_gnl(vault, NULL));
+		return (fail_gnl(vault, NULL, ops));
 	bytes = 1;
 	while (bytes > 0 && !ft_strchr(vault, (int) '\n'))
 	{
-		bytes = read(fd, buf, BUFFER_SIZE);
+		bytes = read(fd, buf, 4);
 		if (bytes < 0)
-			return (fail_gnl(vault, buf));
+			return (fail_gnl(vault, buf, ops));
 		buf[bytes] = '\0';
 		vault = join_free(vault, buf);
 		if (!vault)
-			return (fail_gnl(NULL, buf));
+			return (fail_gnl(NULL, buf, ops));
 	}
 	free(buf);
 	return (vault);
 }
 
-static char	*extract_line(char **vault)
+static char	*extract_line(char **vault, t_list **ops)
 {
 	char	*nchr;
 	char	*line;
@@ -72,20 +74,20 @@ static char	*extract_line(char **vault)
 	*vault = res;
 	if (!line || !res)
 	{
-		fail_gnl(*vault, line);
+		fail_gnl(*vault, line, ops);
 		*vault = NULL;
 		return (NULL);
 	}
 	return (line);
 }
 
-char	*get_next_line(int fd)
+char	*get_next_line(int fd, t_list **ops)
 {
 	static char	*vault;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (fail_gnl(vault, NULL));
-	vault = read_vault(vault, fd);
+	if (fd < 0)
+		return (fail_gnl(vault, NULL, ops));
+	vault = read_vault(vault, fd, ops);
 	if (!vault)
 		return (NULL);
 	if (!*vault)
@@ -94,5 +96,5 @@ char	*get_next_line(int fd)
 		vault = NULL;
 		return (NULL);
 	}
-	return (extract_line(&vault));
+	return (extract_line(&vault, ops));
 }

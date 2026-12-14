@@ -1,19 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: absafi <absafi@student.42amman.com>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 08:30:29 by absafi            #+#    #+#             */
-/*   Updated: 2026/11/18 13:30:36 by absafi           ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/29 08:30:29 by absafi           #+#    #+#              */
+/*   Updated: 2026/12/14 17:26:44 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include "libft/libft.h"
-# define BUFFER_SIZE 4
+
 typedef struct s_bench
 {
 	int		is_bench;
@@ -74,19 +74,16 @@ t_doubly	*sort_three(int ch, t_all **all);
 t_doubly	*sort_five(int ch, t_all **all);
 void		algo_medium_re_push_to_a(t_all **all);
 size_t		rotate_cost(size_t index, size_t stack_size);
-
-//checker
-int is_in_range(char    *numeral);
-int is_duplicate(char **numerals);
-int    is_valid_op(char    *str);
-void    filling_faild(char  **numerals, t_list **head);
-void    error();
-void    free_splitted_args(char **args);
-char    *join_args(int  argc, char  **argv);
-char  **split_numerals(char *str);
-t_list  *fill_stack_a(int argc, char **argv);
-char	*get_next_line(int fd);
-char    *get_op();
-void    add_op(char  *op_str, t_list **ops);
-t_list    *ops_parser();
+int			is_in_range(char *numeral);
+int			is_duplicate(char **numerals);
+int			is_valid_op(char *str);
+void		filling_faild(char **numerals, t_list **head);
+void		error(void);
+void		free_splitted_args(char **args);
+char		*join_args(int argc, char **argv);
+char		**split_numerals(char *str);
+t_list		*fill_stack_a(int argc, char **argv, int temp_ptr);
+char		*get_next_line(int fd, t_list **ops);
+void		add_op(char *op_str, t_list **ops);
+t_list		*ops_parser(void);
 #endif
