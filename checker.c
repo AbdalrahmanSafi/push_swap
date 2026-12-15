@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/14 15:43:54 by absafi           #+#    #+#              */
-/*   Updated: 2026/12/14 19:24:45 by absafi          ###   ########.fr        */
+/*   Updated: 2026/12/15 16:10:10 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ int	main(int argc, char **argv)
 		exit(-1);
 	temp_ptr = NULL;
 	stack_a = fill_stack_a(argc, argv);
-	ops = ops_parser();
+	ops = ops_parser(&stack_a, &stack_b);
 	stack_b = NULL;
 	exe_operations(&stack_a, &stack_b, ops);
 	if (is_sorted(stack_a) && !ft_lstsize(stack_b))

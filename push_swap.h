@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/29 08:30:29 by absafi           #+#    #+#              */
-/*   Updated: 2026/12/14 20:10:31 by absafi          ###   ########.fr        */
+/*   Updated: 2026/12/15 16:09:50 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,8 +122,8 @@ char		*join_args(int argc, char **argv);
 char		**split_numerals(char *str);
 t_list		*fill_stack_a(int argc, char **argv);
 char		*get_next_line(int fd, t_list **ops);
-void		add_op(char *op_str, t_list **ops);
-t_list		*ops_parser(void);
+void		add_op(char *op_str, t_list **ops, t_list **a, t_list **b);
+t_list		*ops_parser(t_list **a, t_list **b);
 void		is_valid_checker(int argc, char **argv, t_all **all);
 void		parse_token_fail(t_all **all, int *content, char **temp);
 int			check_int_max(char *val);

@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/14 15:23:23 by absafi           #+#    #+#              */
-/*   Updated: 2026/12/14 19:05:26 by absafi          ###   ########.fr        */
+/*   Updated: 2026/12/15 16:34:34 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ int	is_valid_op(char *str)
 	int	len;
 
 	len = ft_strlen(str) - 1;
-	if (len < 2 || len > 3)
+	if (len < 2 || len > 3 || str[len] == '\n')
 		return (0);
 	if (!ft_strncmp("rra", str, len) || !ft_strncmp("rrb", str, len))
 		return (1);

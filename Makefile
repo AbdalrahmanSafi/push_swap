@@ -49,6 +49,7 @@ OBJS_BONUS = $(SRCS_BONUS:.c=.o)
 
 HEADERS = push_swap.h \
           libft/libft.h \
+		  checker.h
 
 all: $(PROGRAM)
 
