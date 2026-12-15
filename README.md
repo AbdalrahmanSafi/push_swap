@@ -141,28 +141,20 @@ This approach keeps the operation count low on large inputs.
 | Chunk | ~O(n√n) | Medium inputs (around 100 numbers) |
 | Quick sort | O(n log n) | Large inputs (around 500 numbers) |
 
-<!-- TODO: add measured averages, e.g. 100 numbers -> X ops, 500 numbers -> Y ops -->
-
-### Benchmarks
-
-| Input size | Insertion | Chunk | Quick sort |
-|-----------:|----------:|------:|-----------:|
-| 100 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| 500 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
 
 ## Contributions
 
 | Contributor | Login | Responsibilities |
 |-------------|-------|------------------|
-| Learner 1 | `absafi` | <!-- TODO: e.g. parsing and validation, stack operations, simple and medium algorithms --> |
-| Learner 2 | `mabuuasl` | <!-- TODO: e.g. quick sort implementation, testing, Makefile --> |
+| Learner 1 | `absafi` | parsing and validation, stack operations, simple and medium algorithms |
+| Learner 2 | `mabuuasl` | quick sort implementation, testing, Makefile |
 
 [Working github repository](https://github.com/AbdalrahmanSafi/push_swap.git)
 
 Both learners reviewed the whole codebase and can explain and defend any part of it.
 
 ## Resources
-
+- The C programming language by Dennis Ritchie
 - [Push swap visualizer](https://www.push-swap42-visualizer.vercel.app/): used to
   visualize the operations and debug the algorithms.
 - [Push swap in less than 4200 operations](https://medium.com/@ulysse.gks/push-swap-in-less-than-4200-operations-c292f034f6c0)
@@ -170,6 +162,6 @@ Both learners reviewed the whole codebase and can explain and defend any part of
 
 ### Use of AI
 
-AI was used **only to explain concepts** (such as sorting strategies and their
+**Claud AI** was used **only to explain concepts** (such as sorting strategies and their
 complexity). The code in this repository was written, understood, and tested by
 the two team members.
