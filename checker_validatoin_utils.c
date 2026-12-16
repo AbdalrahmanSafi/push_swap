@@ -6,7 +6,7 @@
 /*   By: absafi <absafi@student.42amman.com>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/14 15:23:23 by absafi           #+#    #+#              */
-/*   Updated: 2026/12/15 16:34:34 by absafi          ###   ########.fr        */
+/*   Updated: 2026/12/15 18:48:55 by absafi          ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,20 +67,20 @@ int	is_valid_op(char *str)
 {
 	int	len;
 
-	len = ft_strlen(str) - 1;
-	if (len < 2 || len > 3 || str[len] == '\n')
+	len = ft_strlen(str);
+	if (len < 3 || len > 4)
 		return (0);
-	if (!ft_strncmp("rra", str, len) || !ft_strncmp("rrb", str, len))
+	if (!ft_strncmp("rra\n", str, len) || !ft_strncmp("rrb\n", str, len))
 		return (1);
-	if (!ft_strncmp("rrr", str, len) || !ft_strncmp("ra", str, len))
+	if (!ft_strncmp("rrr\n", str, len) || !ft_strncmp("ra\n", str, len))
 		return (1);
-	if (!ft_strncmp("rb", str, len) || !ft_strncmp("rr", str, len))
+	if (!ft_strncmp("rb\n", str, len) || !ft_strncmp("rr\n", str, len))
 		return (1);
-	if (!ft_strncmp("pa", str, len) || !ft_strncmp("pb", str, len))
+	if (!ft_strncmp("pa\n", str, len) || !ft_strncmp("pb\n", str, len))
 		return (1);
-	if (!ft_strncmp("sa", str, len) || !ft_strncmp("ss", str, len))
+	if (!ft_strncmp("sa\n", str, len) || !ft_strncmp("ss\n", str, len))
 		return (1);
-	if (!ft_strncmp("sb", str, len))
+	if (!ft_strncmp("sb\n", str, len))
 		return (1);
 	return (0);
 }
